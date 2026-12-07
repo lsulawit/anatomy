@@ -220,5 +220,57 @@ semicircular|Semicircular canals|半规管|bànguīguǎn|ท่อครึ่�
 olfactory|Olfactory epithelium|嗅上皮|xiù shàngpí|เยื่อบุรับกลิ่น|รับโมเลกุลกลิ่น
 taste|Taste buds|味蕾|wèilěi|ปุ่มรับรส|รับสารเคมีที่เกี่ยวข้องกับรสชาติ`
 };
+const advanced={
+skeletal:`ethmoid|Ethmoid bone|筛骨|shāigǔ|กระดูกเอทมอยด์|เป็นส่วนหนึ่งของผนังเบ้าตาด้านในและโพรงจมูก
+sphenoid|Sphenoid bone|蝶骨|diégǔ|กระดูกสฟีนอยด์|อยู่ที่ฐานกะโหลกและมีส่วนของเบ้าตา
+lacrimalbone|Lacrimal bone|泪骨|lèigǔ|กระดูกน้ำตา|อยู่ที่ผนังเบ้าตาด้านใน
+hyoid|Hyoid bone|舌骨|shégǔ|กระดูกไฮออยด์|เป็นจุดยึดของกล้ามเนื้อลิ้นและคอ
+intervertebraldisc|Intervertebral disc|椎间盘|zhuījiānpán|หมอนรองกระดูกสันหลัง|กระจายแรงและช่วยให้กระดูกสันหลังเคลื่อนไหว
+transverseprocess|Transverse process|横突|héngtū|ปุ่มกระดูกสันหลังด้านข้าง|เป็นจุดเกาะของกล้ามเนื้อและเอ็น
+spinousprocess|Spinous process|棘突|jítū|ปุ่มกระดูกสันหลังด้านหลัง|เป็นจุดเกาะของกล้ามเนื้อและเอ็น
+acromion|Acromion|肩峰|jiānfēng|ปุ่มอะโครเมียน|ส่วนหนึ่งของสะบักที่เชื่อมกับไหปลาร้า
+coracoid|Coracoid process|喙突|huìtū|ปุ่มโคราคอยด์|เป็นจุดเกาะของกล้ามเนื้อและเอ็นบริเวณไหล่
+iliaccrest|Iliac crest|髂嵴|qiàjǐ|ขอบกระดูกปีกสะโพก|ขอบบนของกระดูกอิเลียม
+meniscus|Meniscus|半月板|bànyuèbǎn|หมอนรองข้อเข่า|ช่วยกระจายแรงและเสริมเสถียรภาพข้อเข่า
+acl|Anterior cruciate ligament|前交叉韧带|qián jiāochā rèndài|เอ็นไขว้หน้า|จำกัดการเคลื่อนกระดูกทิเบียไปด้านหน้าเมื่อเทียบกับเฟมอร์`,
+muscular:`supraspinatus|Supraspinatus|冈上肌|gāngshàngjī|กล้ามเนื้อเหนือสันสะบัก|ช่วยกางไหล่และพยุงข้อไหล่
+infraspinatus|Infraspinatus|冈下肌|gāngxiàjī|กล้ามเนื้อใต้สันสะบัก|หมุนต้นแขนออกด้านนอก
+teresminor|Teres minor|小圆肌|xiǎoyuánjī|กล้ามเนื้อเทอรีสไมเนอร์|ช่วยหมุนต้นแขนออกด้านนอก
+teresmajor|Teres major|大圆肌|dàyuánjī|กล้ามเนื้อเทอรีสเมเจอร์|หุบและหมุนต้นแขนเข้าด้านใน
+subscapularis|Subscapularis|肩胛下肌|jiānjiǎxiàjī|กล้ามเนื้อใต้สะบัก|หมุนต้นแขนเข้าด้านในและพยุงข้อไหล่
+pecminor|Pectoralis minor|胸小肌|xiōngxiǎojī|กล้ามเนื้ออกเล็ก|ช่วยดึงสะบักไปด้านหน้าและลง
+levator|Levator scapulae|肩胛提肌|jiānjiǎ tíjī|กล้ามเนื้อยกสะบัก|ยกสะบักและช่วยหมุนสะบักลง
+rhomboidmajor|Rhomboid major|大菱形肌|dà língxíngjī|กล้ามเนื้อรอมบอยด์ใหญ่|ดึงสะบักเข้าหากระดูกสันหลัง
+quadratus|Quadratus lumborum|腰方肌|yāofāngjī|กล้ามเนื้อควอดราตัสลัมโบรัม|เอียงลำตัวด้านข้างและพยุงซี่โครงที่ 12
+psoasmajor|Psoas major|腰大肌|yāodàjī|กล้ามเนื้อโซแอสใหญ่|งอสะโพกและช่วยพยุงสันหลังเอว
+iliacus|Iliacus|髂肌|qiàjī|กล้ามเนื้ออิเลียคัส|งอข้อสะโพกร่วมกับโซแอสใหญ่
+internaloblique|Internal oblique|腹内斜肌|fùnèixiéjī|กล้ามเนื้อหน้าท้องเฉียงใน|หมุนและงอลำตัว
+transversus|Transversus abdominis|腹横肌|fùhéngjī|กล้ามเนื้อหน้าท้องขวาง|ช่วยเพิ่มแรงดันในช่องท้องและพยุงลำตัว
+glutemin|Gluteus minimus|臀小肌|túnxiǎojī|กล้ามเนื้อก้นเล็ก|กางสะโพกและช่วยหมุนเข้าด้านใน
+tfl|Tensor fasciae latae|阔筋膜张肌|kuò jīnmó zhāngjī|กล้ามเนื้อเทนเซอร์แฟสเซียลาตา|ช่วยงอ กาง และหมุนสะโพกเข้า
+vastinter|Vastus intermedius|股中间肌|gǔzhōngjiānjī|กล้ามเนื้อต้นขาด้านหน้าชั้นลึก|เหยียดเข่า
+graci|Gracilis|股薄肌|gǔbójī|กล้ามเนื้อกราซิลิส|หุบสะโพกและช่วยงอเข่า
+adductorlongus|Adductor longus|长收肌|chángshōujī|กล้ามเนื้อแอดดักเตอร์ลองกัส|หุบต้นขา
+adductormagnus|Adductor magnus|大收肌|dàshōujī|กล้ามเนื้อแอดดักเตอร์แมกนัส|หุบต้นขาและช่วยควบคุมการงอเหยียดสะโพก
+thoracolumbarfascia|Thoracolumbar fascia|胸腰筋膜|xiōngyāo jīnmó|พังผืดทรวงอกและเอว|หุ้มกล้ามเนื้อหลังและช่วยถ่ายแรงระหว่างลำตัวกับเชิงกราน`,
+nervous:`oculomotor|Oculomotor nerve|动眼神经|dòngyǎn shénjīng|เส้นประสาทกลอกตา|คู่ที่ III ควบคุมกล้ามเนื้อตาหลายมัดและการหดรูม่านตา
+trochlear|Trochlear nerve|滑车神经|huáchē shénjīng|เส้นประสาททรอเคลียร์|คู่ที่ IV เลี้ยงกล้ามเนื้อตาเฉียงบน
+abducens|Abducens nerve|展神经|zhǎn shénjīng|เส้นประสาทแอบดูเซนส์|คู่ที่ VI เลี้ยงกล้ามเนื้อตาตรงด้านข้าง
+hypoglossal|Hypoglossal nerve|舌下神经|shéxià shénjīng|เส้นประสาทใต้ลิ้น|คู่ที่ XII ควบคุมกล้ามเนื้อลิ้นส่วนใหญ่
+accessory|Accessory nerve|副神经|fù shénjīng|เส้นประสาทแอกเซสซอรี|คู่ที่ XI เลี้ยงกล้ามเนื้อสเตอร์โนไคลโดมาสตอยด์และทราพีเซียส
+vestibulocochlear|Vestibulocochlear nerve|前庭蜗神经|qiántíngwō shénjīng|เส้นประสาทหูและการทรงตัว|คู่ที่ VIII ส่งสัญญาณการได้ยินและทรงตัว
+musculocutaneous|Musculocutaneous nerve|肌皮神经|jīpí shénjīng|เส้นประสาทมัสคิวโลคิวเทเนียส|เลี้ยงกล้ามเนื้องอข้อศอกหลายมัด
+obturator|Obturator nerve|闭孔神经|bìkǒng shénjīng|เส้นประสาทออบทูเรเตอร์|เลี้ยงกล้ามเนื้อหุบสะโพกหลายมัด
+pudendal|Pudendal nerve|阴部神经|yīnbù shénjīng|เส้นประสาทพูเดนดัล|เลี้ยงฝีเย็บและกล้ามเนื้อหูรูดบางส่วน`,
+sensory:`conjunctiva|Conjunctiva|结膜|jiémó|เยื่อบุตา|คลุมด้านในเปลือกตาและด้านหน้าตาขาว
+opticdisc|Optic disc|视神经乳头|shì shénjīng rǔtóu|ขั้วประสาทตา|จุดที่ใยประสาทจอตาออกจากลูกตา
+fovea|Fovea centralis|中央凹|zhōngyāng āo|จุดบุ๋มกลางจอตา|บริเวณที่มีความละเอียดการมองเห็นสูง
+lacrimalsac|Lacrimal sac|泪囊|lèináng|ถุงน้ำตา|รับน้ำตาจากท่อเล็กก่อนลงท่อน้ำตา
+nasolacrimal|Nasolacrimal duct|鼻泪管|bí lèiguǎn|ท่อน้ำตาสู่จมูก|ระบายน้ำตาจากถุงน้ำตาสู่โพรงจมูก
+anteriorchamber|Anterior chamber|前房|qiánfáng|ช่องหน้าลูกตา|ช่องระหว่างกระจกตากับม่านตาที่มีน้ำหล่อเลี้ยงลูกตา
+trabecular|Trabecular meshwork|小梁网|xiǎoliángwǎng|ตาข่ายระบายน้ำลูกตา|เป็นทางระบายน้ำหล่อเลี้ยงลูกตาบริเวณมุมช่องหน้า
+schlemm|Schlemm canal|巩膜静脉窦|gǒngmó jìngmài dòu|คลองชเลมม์|รับน้ำหล่อเลี้ยงลูกตาจากตาข่ายระบาย`
+};
+for(const [system,extra] of Object.entries(advanced))raw[system]+='\n'+extra;
 export const atlas = Object.entries(raw).flatMap(([system, content])=>content.trim().split('\n').map(line=>{const [id,en,zh,py,th,desc]=line.split('|');return {id,en,zh,py,th,desc,system};}));
 export const byId = Object.fromEntries(atlas.map(x=>[x.id,x]));
