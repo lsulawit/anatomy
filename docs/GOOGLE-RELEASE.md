@@ -1,0 +1,5 @@
+# Anime and Google membership edition
+Atlas is at repository root. GitHub Pages uses the bundled workflow. Members is a separate Worker with a D1 binding; see members/README.md and members/Google-Setup.pdf.
+## Verified in this build
+Chromium at 1350×950 (WebGL enabled) and 390×844 (WebGL disabled). Both displayed the interactive specimen, changed rendered canvas pixels between Anime and Clinical, navigated to Notes and opened the Google settings form. A local test identity registered, and its membership persisted on the next viewport. No browser page errors in these flows. These screenshots are from the local app with a fixture account, not a customer.
+Automated tests passed for 895 meshes, 36 motions, offline integrity and 300 four-form entries. Membership tests verified access checks, expiry, renewal, progress, signed test token verification, rejection of invalid tokens and same-account linking. No external Google account, merchant payment or physical iPad was used in this release test.
