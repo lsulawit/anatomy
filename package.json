@@ -1,1 +1,13 @@
-{"name":"lucky-anatomy-ultimate","version":"3.0.0","private":true,"type":"module","scripts":{"test":"node scripts/test.mjs"}}
+{
+  "name": "lucky-anatomy-3d-ultimate-medical-universe",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "prepare:offline": "node scripts/prepare-offline.mjs",
+    "test": "node scripts/validate.mjs && node scripts/test-offline.mjs && node scripts/prepare-offline.mjs --check",
+    "build": "npm run prepare:offline && npm test"
+  }
+}
