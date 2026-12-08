@@ -1,0 +1,696 @@
+{
+  "version": "1a75c510e8158b165ad38006",
+  "bytes": 102374182,
+  "files": [
+    {
+      "path": "academy/ACADEMY.md",
+      "bytes": 3922,
+      "sha256": "d7823ce53139be3de6883e1699388f54c8716482d451ef8940f4a3fe70df51eb",
+      "shell": true
+    },
+    {
+      "path": "academy/academy.css",
+      "bytes": 13993,
+      "sha256": "bbe65dc7ff1a0e3efbb14e70dca888a1f2a35c26994b0fc575eb6600ee52c2d2",
+      "shell": true
+    },
+    {
+      "path": "academy/academy.js",
+      "bytes": 29614,
+      "sha256": "b04fb60aa848d1cbd339b638ddc0e98400f52daca90d5066892f8ed84ff8814c",
+      "shell": true
+    },
+    {
+      "path": "academy/pen.js",
+      "bytes": 3048,
+      "sha256": "6be439454f7581acc6a77c38edb49a96c55da7cd0c22050e01611e4c1f268290",
+      "shell": true
+    },
+    {
+      "path": "academy/plates.js",
+      "bytes": 1655,
+      "sha256": "9b5ee23aadc5cff34c08770d18f2c0b3b002722433e9b9b6a6e1bb408de6f8d6",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/plate-01.webp",
+      "bytes": 8656,
+      "sha256": "1b830e90629ad67dd7001a0335e0db16a6f9ac08fe7c5bc910deb32fb4bb8305",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/plate-02.webp",
+      "bytes": 6314,
+      "sha256": "a76af075b531d62a3911bacf5b283c023ecb5b1b1c85de80d982d4df7fb95478",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/plate-03.webp",
+      "bytes": 3666,
+      "sha256": "5e1f76f547b836c64e9e266d6e64db750844d0e348483fb60fe173cb4c6a7d10",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/plate-04.webp",
+      "bytes": 7598,
+      "sha256": "10d6b341680c7a8efdd099cd20599599a408536be4879dfb8113d6c18e006b87",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/plate-05.webp",
+      "bytes": 4442,
+      "sha256": "fec4ef785156b14bada9a25d231926a50f48056270bc935a9113c9158908f445",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/plate-06.webp",
+      "bytes": 7954,
+      "sha256": "83e0a7c0b7dbd648cfe3b818d0586c55e34d813c82476b3764c990a3a2e92f32",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/plate-07.webp",
+      "bytes": 9728,
+      "sha256": "83ab292cdbc32e4321ab60aac71dba0c129019a5b15343b80fd18a5a3f855a2e",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/plate-08.webp",
+      "bytes": 4922,
+      "sha256": "abac97596359eb83455b79d51dc649bc3af4650ff78b902226e761d23b405cb5",
+      "shell": true
+    },
+    {
+      "path": "academy/progress.js",
+      "bytes": 4723,
+      "sha256": "a6f98fa79e786de8ee81cd3b1bf1c3d8b47af927a04dafac380f6eaf69b65976",
+      "shell": true
+    },
+    {
+      "path": "academy/questions.js",
+      "bytes": 14884,
+      "sha256": "8bf1f5ef7291d1eb49f73ac6cb92f3e40b6e5669af32917bbb196d1e54a1c078",
+      "shell": true
+    },
+    {
+      "path": "academy/reasons.js",
+      "bytes": 8240,
+      "sha256": "f2f49b1f41f47b512324bb7b1e61823f205284c8bc7c8528e72cbd1da4bb626c",
+      "shell": true
+    },
+    {
+      "path": "data/clinical.js",
+      "bytes": 11016,
+      "sha256": "0e3dd097d1c9b4b6a8768b8487e5d3179772864efa214bfa539ff6dfbc849e76",
+      "shell": true
+    },
+    {
+      "path": "data/curriculum.js",
+      "bytes": 3633,
+      "sha256": "5a48201c9a5095fdde805d9d8de6433b4b0322f13123970d4512986f1b62dd85",
+      "shell": true
+    },
+    {
+      "path": "data/geometry-terms.js",
+      "bytes": 16776,
+      "sha256": "50293fd82b5c10613ae5a101d1d018d1a0f4ab941b6adb2c9f8398964ef88913",
+      "shell": true
+    },
+    {
+      "path": "data/lexicon.js",
+      "bytes": 17137,
+      "sha256": "b935f0ac1e15ab7c1abb0026cd5f6637cd1df52a7b3fc9164aece287310dd6ad",
+      "shell": true
+    },
+    {
+      "path": "data/muscles.js",
+      "bytes": 48960,
+      "sha256": "4930ae61a077e2fb39cd7639f68dbc89b668a2af30f30ff2de774fbb1d2351da",
+      "shell": true
+    },
+    {
+      "path": "data/sources.js",
+      "bytes": 2844,
+      "sha256": "afd77d14a06912ddeb608617e9e61bf77c986bdc93e62f6f2b49e64af2f19d50",
+      "shell": true
+    },
+    {
+      "path": "data/tcm.js",
+      "bytes": 16428,
+      "sha256": "9ca60736a0c22a42ab112bbb181bbff7451d9608520145094943ec7e7f11c539",
+      "shell": true
+    },
+    {
+      "path": "data/terms.js",
+      "bytes": 45657,
+      "sha256": "82160a3005e792d640d1f80876d704ffd65b522c5bb9666fb24ad86e9151ca3c",
+      "shell": true
+    },
+    {
+      "path": "engine/gltf.js",
+      "bytes": 6594,
+      "sha256": "54cc7e77d5a0697b4f4a531a330640c6b574975872ee7d973c654881316b3c13",
+      "shell": true
+    },
+    {
+      "path": "engine/gpu.js",
+      "bytes": 9342,
+      "sha256": "0a15ff0f83adde8b73728b2c651a2ad2f4218ed881f23934331c89538bced26c",
+      "shell": true
+    },
+    {
+      "path": "engine/math.js",
+      "bytes": 2006,
+      "sha256": "3dd7393b32badc71ffc28cb65f391af9586cc4c0820e074d36293542ec8539c4",
+      "shell": true
+    },
+    {
+      "path": "engine/motion-v3.js",
+      "bytes": 9797,
+      "sha256": "0aa6bc6eafc9684cc646f50eefce2080d55b0a20c7700c1c4733ed5ae764cec3",
+      "shell": true
+    },
+    {
+      "path": "engine/motions.js",
+      "bytes": 14577,
+      "sha256": "709a4ecde8a2aedb5ec6a9924fcc117b51a65597c25af370cf49cbd68cb93c4f",
+      "shell": true
+    },
+    {
+      "path": "engine/rig.js",
+      "bytes": 6942,
+      "sha256": "bb3843aafc90dd68e7d0ac3f6b5bb568b642c352ed9ae84a3e3fb3271fe1f43d",
+      "shell": true
+    },
+    {
+      "path": "engine/shaders.js",
+      "bytes": 5351,
+      "sha256": "42098d859100751175520a159be93197a20bfa5433919c72ab43002371b370c5",
+      "shell": true
+    },
+    {
+      "path": "engine/software.js",
+      "bytes": 8952,
+      "sha256": "03a37046408fba2750af80f1b1ba2a6ffe84082f38827b6c7c8922164ba68e6a",
+      "shell": true
+    },
+    {
+      "path": "engine/viewer.js",
+      "bytes": 21953,
+      "sha256": "15a11e3ec79e885f4256d8f09c1dde858c285c07c48d246d29eacfdcd6c4ef06",
+      "shell": true
+    },
+    {
+      "path": "index.html",
+      "bytes": 6449,
+      "sha256": "5214f9723f4f740edf6d3993cb35033fbd48fedd96ef6edb7af377ad5eadfc14",
+      "shell": true
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 300,
+      "sha256": "0385fd5bcfcae2c8209ca823368c0fa3f20b2ad5ca95bfbf8c20bdbf2f97746e",
+      "shell": true
+    },
+    {
+      "path": "models/OPEN-ANATOMY-ATTRIBUTION.md",
+      "bytes": 2611,
+      "sha256": "b475f7b6fd323fde3975fab134e87f44aae82b883976e920e95d7d2ffe07773b",
+      "shell": true
+    },
+    {
+      "path": "models/OPEN-ANATOMY-LICENSE.md",
+      "bytes": 860,
+      "sha256": "7bdd2b232ffb4715f884788b97fb136b87814ae5d3f8bd2152f324c27e24b69c",
+      "shell": true
+    },
+    {
+      "path": "models/ecorche/CC-BY-SA-4.0.txt",
+      "bytes": 20210,
+      "sha256": "258ed63e18dedbb7183b2098bdc04e363301ba58bc6aaaf90dd00f4faf198680",
+      "shell": true
+    },
+    {
+      "path": "models/ecorche/NOTICE.md",
+      "bytes": 3117,
+      "sha256": "626219e6e71bd9de4b03babfa3cdeddd89ec17ce3eeb1f8574538d961ad321ec",
+      "shell": true
+    },
+    {
+      "path": "models/ecorche/UPSTREAM-ATTRIBUTION.md",
+      "bytes": 4731,
+      "sha256": "a8ab15675197a2423728b50ef641f1a5be0be736bfe6737318bacd0c34efb431",
+      "shell": true
+    },
+    {
+      "path": "models/ecorche/abdomen-high.glb",
+      "bytes": 3619284,
+      "sha256": "1522486efea53d3e550b0401769cf2533d05f2c753957f961d0581380504deb4",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/abdomen-low.glb",
+      "bytes": 811988,
+      "sha256": "0882f82483e03f404679d3e0472b4627561f113e02ca50b2dd63bbae91970386",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/arm-high.glb",
+      "bytes": 2076360,
+      "sha256": "93c21bcea23c95bc7d03494aa4ca53ee2728de3ea93fbc0fe7d160013d7c21f2",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/arm-low.glb",
+      "bytes": 537608,
+      "sha256": "b8c7e91f4a2d433e113a3d716cb10e3ace8060413cd0c75a9f7c3416bd0a94bb",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/foot-high.glb",
+      "bytes": 605548,
+      "sha256": "8a2a280e350b497d2c93db10c297f1d55940e7e8c0f0f4bd0129fc2325ead753",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/foot-low.glb",
+      "bytes": 233452,
+      "sha256": "58f1a0a44598ba64b6c28105ae78280c6c39718e375c3e22988d88a83e28c527",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/hand-high.glb",
+      "bytes": 490136,
+      "sha256": "62f181d35a8e4db855bd32f8661c197872c2306ec4c8666042acaef1601307b1",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/hand-low.glb",
+      "bytes": 201960,
+      "sha256": "a470b1ff53e3d200a9d0b5a1276ccfbfaa0cb071c8b0c3a069f61ce124a8ec22",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/head-high.glb",
+      "bytes": 3188104,
+      "sha256": "d5c558cfe7552bb8ae482d446432ef61233d29e0858d22232c19e7273b3ee81d",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/head-low.glb",
+      "bytes": 788684,
+      "sha256": "26489d96bf43881644eb7f6cc40d82bece7f675fea9affbbf11e43b7b3085f7b",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/leg-high.glb",
+      "bytes": 2297144,
+      "sha256": "62daad4bacec3faaf8496796f3c38301c78c506b716894e1ee62e83234792113",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/leg-low.glb",
+      "bytes": 565560,
+      "sha256": "41b7bc200f6b807cec50d52cce4ffd35d15c6c379b176b8f28fc04270d17d1bd",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/manifest.json",
+      "bytes": 475378,
+      "sha256": "d7899f1c05620aeed576310e9089086faa8612f77dbb17436ff49a90e9fc2765",
+      "shell": true
+    },
+    {
+      "path": "models/ecorche/neck-high.glb",
+      "bytes": 1288004,
+      "sha256": "2f36f018b10deaefd71343701d2a00ad315feadc9f7de6db569429bc84b7714b",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/neck-low.glb",
+      "bytes": 327148,
+      "sha256": "13eedded451af9b7de486a37401c3b2cf3f96930890a6eee8a9928672c868ca5",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/pelvis-high.glb",
+      "bytes": 480412,
+      "sha256": "29d7d85c8aa924992a18edd440839c627c855d3f0b11e6c5acb67f41380bd61e",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/pelvis-low.glb",
+      "bytes": 126252,
+      "sha256": "15a25373746402377fede3bdec882e2d15204300ce74af442dee2c456113ecd1",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/thorax-high.glb",
+      "bytes": 6125044,
+      "sha256": "91a1469852199acc13c61bc07e755c75d7f37caf0f6abc6d566411d7927848e9",
+      "shell": false
+    },
+    {
+      "path": "models/ecorche/thorax-low.glb",
+      "bytes": 1434676,
+      "sha256": "68c5180dd91f61da8e9c9b935a9196b30fda76fecd5b6f274c8f03dc0963c07a",
+      "shell": false
+    },
+    {
+      "path": "models/female/abdomen-high.glb",
+      "bytes": 2801668,
+      "sha256": "912bd9e6b14e12c8b59b00b693ff40e92c335210643e5ab810db5c084e6c9b08",
+      "shell": false
+    },
+    {
+      "path": "models/female/abdomen-low.glb",
+      "bytes": 578720,
+      "sha256": "f9919216dc994cbb27873ccd4f40d5f13985f1f48af8aae6e1a2f78d74ea16ff",
+      "shell": false
+    },
+    {
+      "path": "models/female/arm-high.glb",
+      "bytes": 2971640,
+      "sha256": "3e4f8a0d2189d2fdefa2e0494a0c5c5acf4427c9e1ff4ceb4f7988e0ed494730",
+      "shell": false
+    },
+    {
+      "path": "models/female/arm-low.glb",
+      "bytes": 535392,
+      "sha256": "b5d1928071b38a4dd9f9158924d16dc86d7b19f397b6ad81b48b7641f7b62748",
+      "shell": false
+    },
+    {
+      "path": "models/female/foot-high.glb",
+      "bytes": 722276,
+      "sha256": "d0209894931e4b4853522ba29968abdd270ed827c00e83691ad3cae696afc6c3",
+      "shell": false
+    },
+    {
+      "path": "models/female/foot-low.glb",
+      "bytes": 98508,
+      "sha256": "5e7c8f82663394430932d54d3d0b837ae6b6a2e8ce929c117e53d3e24eb79523",
+      "shell": false
+    },
+    {
+      "path": "models/female/hand-high.glb",
+      "bytes": 575276,
+      "sha256": "96fd0f03e92d0798d5f1374675e6b94fd839bdec721fe3e877a7eccbcd0796cc",
+      "shell": false
+    },
+    {
+      "path": "models/female/hand-low.glb",
+      "bytes": 81228,
+      "sha256": "d8a971da124ce8ed9cf48c3e575b50b5ece6cff83f53365680f2a7ad06b3a0aa",
+      "shell": false
+    },
+    {
+      "path": "models/female/head-high.glb",
+      "bytes": 4814164,
+      "sha256": "b53c752f9f2049191842f94f2990d8c9a51ee0213cf9530b2add2f13eb8f62d0",
+      "shell": false
+    },
+    {
+      "path": "models/female/head-low.glb",
+      "bytes": 1115932,
+      "sha256": "780c694c410007abebf3411ed5815d61b98a9a7f8451b9dcf57f40274f9ec949",
+      "shell": false
+    },
+    {
+      "path": "models/female/leg-high.glb",
+      "bytes": 2530396,
+      "sha256": "a9ef221b949cc5664380339c32cd0a1336aa66d7759a68d9a1a33732dfc3b274",
+      "shell": false
+    },
+    {
+      "path": "models/female/leg-low.glb",
+      "bytes": 645832,
+      "sha256": "6c210b74f9c07eff0721c1b82e86f4b4ac352416299b46d5d44a464a56934894",
+      "shell": false
+    },
+    {
+      "path": "models/female/neck-high.glb",
+      "bytes": 2295972,
+      "sha256": "d0b9c808b50ec94b9bd4ae36839ae99e16f187f71faad9aff8c1b124e1fad11b",
+      "shell": false
+    },
+    {
+      "path": "models/female/neck-low.glb",
+      "bytes": 367396,
+      "sha256": "99324911523e63de960476549692e453b08e155ba6c23aff53cefc753895df45",
+      "shell": false
+    },
+    {
+      "path": "models/female/pelvis-high.glb",
+      "bytes": 2200816,
+      "sha256": "6633bbbae9a86040a9eb3e601c18c98053870390048ea43e22f654bf8e9be81b",
+      "shell": false
+    },
+    {
+      "path": "models/female/pelvis-low.glb",
+      "bytes": 492300,
+      "sha256": "7dbb75bb77856c9bc3a77d185c8fdf14e84a694abb933e67ec1f424c426d730e",
+      "shell": false
+    },
+    {
+      "path": "models/female/thorax-high.glb",
+      "bytes": 10635408,
+      "sha256": "264a957ae87737c19af9508d506f14e6e60325891fd594d45802c6585ddcbef5",
+      "shell": false
+    },
+    {
+      "path": "models/female/thorax-low.glb",
+      "bytes": 1780292,
+      "sha256": "cce88446513abaf50ef88260a65c387acbb47043195e024f55afab3b926a95bc",
+      "shell": false
+    },
+    {
+      "path": "models/female/whole-high.glb",
+      "bytes": 3716440,
+      "sha256": "ce37297ea7989f404d4f620697328724db2d80a334976e1491fe53e79528bf18",
+      "shell": false
+    },
+    {
+      "path": "models/female/whole-low.glb",
+      "bytes": 589512,
+      "sha256": "fe585ee63cca347c85299b8342977527372cf60d1fa1c72cad34d1391954f672",
+      "shell": false
+    },
+    {
+      "path": "models/male/abdomen-high.glb",
+      "bytes": 2801644,
+      "sha256": "a85942b4539dfb0e37738e0cff5ba14b0a81436ec4b26b1f2deb0e9fa677b872",
+      "shell": false
+    },
+    {
+      "path": "models/male/abdomen-low.glb",
+      "bytes": 581044,
+      "sha256": "e215e4b11c074c05ff75938b61d82dd3ecf4bf05971c836dd991fa55bf6aa8c6",
+      "shell": false
+    },
+    {
+      "path": "models/male/arm-high.glb",
+      "bytes": 2971636,
+      "sha256": "76c3bd9c40a2131772ec3b97fca2b2090b60120acbaf3746c735b36674a5772e",
+      "shell": false
+    },
+    {
+      "path": "models/male/arm-low.glb",
+      "bytes": 536812,
+      "sha256": "17621656cdd74cc6b08e0ec8c898c6fe0fd758fe209d6ace35e8476e302018d0",
+      "shell": false
+    },
+    {
+      "path": "models/male/foot-high.glb",
+      "bytes": 722268,
+      "sha256": "683bcc397f66feb4909393707c3081e190a8d97b80d70b7e57bdb56b1343648b",
+      "shell": false
+    },
+    {
+      "path": "models/male/foot-low.glb",
+      "bytes": 101348,
+      "sha256": "23b38811c5dee31c082c823237f1093785522377e7e1da9cba3ecf33c7e33e9e",
+      "shell": false
+    },
+    {
+      "path": "models/male/hand-high.glb",
+      "bytes": 575268,
+      "sha256": "dd0258742dc6f4765bfeb4f77ee1f22bd1e274ff0647fe0bf78090d711961cea",
+      "shell": false
+    },
+    {
+      "path": "models/male/hand-low.glb",
+      "bytes": 87252,
+      "sha256": "bb1c49f6e77cb2db7181a1531be30c4d4712f8199ccf3a5190eed5f223dc04ca",
+      "shell": false
+    },
+    {
+      "path": "models/male/head-high.glb",
+      "bytes": 4814156,
+      "sha256": "f71b823a91bb033f3d84d63ce6c8b1ef2a5106009573587fff755adad956575e",
+      "shell": false
+    },
+    {
+      "path": "models/male/head-low.glb",
+      "bytes": 1128404,
+      "sha256": "6f7c992854b2d7b32658021a03ebfcd3114cea19f3e28cbe623212b0ad88e95d",
+      "shell": false
+    },
+    {
+      "path": "models/male/leg-high.glb",
+      "bytes": 2530428,
+      "sha256": "0efa561f1d229111a097a3ba89beebfcc1eee3aa619f30897f5a9eeacdbb0128",
+      "shell": false
+    },
+    {
+      "path": "models/male/leg-low.glb",
+      "bytes": 645700,
+      "sha256": "368e55f750097a50829b3cf14318c82d5bb061c5f9a863d74f254e7bf1e57f24",
+      "shell": false
+    },
+    {
+      "path": "models/male/neck-high.glb",
+      "bytes": 2295972,
+      "sha256": "38a740248b3f095af1c2d2a87747a792c758fbdb541bf9189f05a3ff35f89217",
+      "shell": false
+    },
+    {
+      "path": "models/male/neck-low.glb",
+      "bytes": 381616,
+      "sha256": "2e65b49e6be3fe3cf913c3787cea2104088ef4ae930bdc9aef0def321f64faa4",
+      "shell": false
+    },
+    {
+      "path": "models/male/pelvis-high.glb",
+      "bytes": 1504032,
+      "sha256": "45862841a9e824f0fa50c630ad98338a67d2154f525cd218297b7acb69a51fca",
+      "shell": false
+    },
+    {
+      "path": "models/male/pelvis-low.glb",
+      "bytes": 318484,
+      "sha256": "0e4486412c3ff6fee32b00712f67847ff51c53049c819efbb037b3c739014f5b",
+      "shell": false
+    },
+    {
+      "path": "models/male/thorax-high.glb",
+      "bytes": 9203808,
+      "sha256": "d15f377d4dcf50fa44d2bfa8da7055f6af6a99699a579db93776771e8dee3027",
+      "shell": false
+    },
+    {
+      "path": "models/male/thorax-low.glb",
+      "bytes": 1431500,
+      "sha256": "612070509cc01e05040cb62e491fc390566f883a05d7b1f9ffd22887d00a69a4",
+      "shell": false
+    },
+    {
+      "path": "models/male/whole-high.glb",
+      "bytes": 3304912,
+      "sha256": "bfc30e6d0050f4cb78bc04d66e35270fe003a1412c5ad85e726b93ee7aee874b",
+      "shell": false
+    },
+    {
+      "path": "models/male/whole-low.glb",
+      "bytes": 484548,
+      "sha256": "221a878f25a4229b74f345a7e600f655340b6a888d2188bad8604b9379d69ab4",
+      "shell": false
+    },
+    {
+      "path": "models/manifest.json",
+      "bytes": 94517,
+      "sha256": "88ff26e275d03a0cb9d6c2d112c249128c7aaee0bb1ed57902b1e302e5744cdf",
+      "shell": true
+    },
+    {
+      "path": "study/atlases.js",
+      "bytes": 9503,
+      "sha256": "04e1202bfba8dbbeb5576d80f711caa4ffef70066877deaca4077219ac1b6a7d",
+      "shell": true
+    },
+    {
+      "path": "study/common.js",
+      "bytes": 9790,
+      "sha256": "1759626bbe9c0c39ff727fc5a50a2e4081e1ec777e113fcb1c2c156261aefc01",
+      "shell": true
+    },
+    {
+      "path": "study/notes.js",
+      "bytes": 17301,
+      "sha256": "4ac3a2161385fee4904350f94f62fe280573f3be87d5a4b8fdbe0bfe8f0e65ea",
+      "shell": true
+    },
+    {
+      "path": "study/panels.js",
+      "bytes": 206,
+      "sha256": "5fe42ac841a069d208ffb76d824ffbbe53e5a83d28bd0c68d31c627b5876e046",
+      "shell": true
+    },
+    {
+      "path": "study/study.css",
+      "bytes": 12583,
+      "sha256": "a3ea2dd57dcc6162dcaedf1a91976fa68d287f3ed4a4508b3afac9a1beb7b51a",
+      "shell": true
+    },
+    {
+      "path": "study/tutor.js",
+      "bytes": 12916,
+      "sha256": "717511982da3a8b4692540f34646e35210db18dbadcedebbfc8d6572fa4dabaa",
+      "shell": true
+    },
+    {
+      "path": "ui/app.js",
+      "bytes": 34546,
+      "sha256": "863e7db9378b0dec9c8ef0ce9c1d7b5c219ce034db9384397955a98c56ccd690",
+      "shell": true
+    },
+    {
+      "path": "ui/fonts/anuphan-OFL.txt",
+      "bytes": 4388,
+      "sha256": "cbc57ac0dddda1b70f246a16358fc3c2a32628a23a6d10ef64f746141d3fb159",
+      "shell": true
+    },
+    {
+      "path": "ui/fonts/anuphan.woff",
+      "bytes": 59412,
+      "sha256": "9a103b7ca95e368fdbb9fdd0b88b681485807076cc9fdbe7afde24048dd2c325",
+      "shell": true
+    },
+    {
+      "path": "ui/fonts/spacegrotesk-OFL.txt",
+      "bytes": 4495,
+      "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+      "shell": true
+    },
+    {
+      "path": "ui/fonts/spacegrotesk.woff",
+      "bytes": 23956,
+      "sha256": "e427225bcb527e1cc7b6dc16752a6400e673b3dde4235f6b70bb20b0690601ea",
+      "shell": true
+    },
+    {
+      "path": "ui/icons.js",
+      "bytes": 3556,
+      "sha256": "f1adb83d7166d1dde6ad412a36989965b391ec6aa68e24671614c125a3214f80",
+      "shell": true
+    },
+    {
+      "path": "ui/logo.svg",
+      "bytes": 469,
+      "sha256": "d1437bf6171f5a143e9f5a3f16195100533c04478ed5e265c5bd1c9aea00f795",
+      "shell": true
+    },
+    {
+      "path": "ui/main.css",
+      "bytes": 21088,
+      "sha256": "651afe96feff954afdfd3a0d804908d8e8bc778a1265f16907db72486050c5c7",
+      "shell": true
+    },
+    {
+      "path": "ui/studio.css",
+      "bytes": 3112,
+      "sha256": "7cf5b7db5b0ca78fc606e374ec6b81c3a02bc31066fd0af46e74bd3844763989",
+      "shell": true
+    }
+  ]
+}
