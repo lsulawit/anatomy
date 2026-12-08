@@ -20,7 +20,7 @@ export class SoftwareAtlas{
  createBatch(parts,byId,anchors){
    const spans=[];
    for(const p of parts){const e=byId.get(p.name);if(!e)continue;const n=p.positions.length/3;
-     const soft={...p,skin:skinFor(p.positions,e,anchors),base:linearColor(e.color),projected:new Float32Array(n*4),shaded:new Uint8Array(n*3)};
+     const soft={...p,skin:skinFor(p.positions,e,anchors,p.shoulderWeights),base:linearColor(e.color),projected:new Float32Array(n*4),shaded:new Uint8Array(n*3)};
      spans.push({entry:e,count:p.indices.length,soft});
    }if(!spans.length)throw Error('No source triangles match the anatomical index');return {spans,count:spans.reduce((sum,s)=>sum+s.count,0)};
  }

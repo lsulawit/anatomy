@@ -53,7 +53,7 @@ export class AtlasGPU{
      const n=p.positions.length/3;
      pos.set(p.positions,base*3);norm.set(p.normals,base*3);if(p.colors)col.set(p.colors,base*3);else col.fill(255,base*3,(base+n)*3);
      if(p.colors)e.vertexColors=true;
-     skin.set(skinFor(p.positions,e,anchors),base*4);structure.fill(e.index,base,base+n);
+     skin.set(skinFor(p.positions,e,anchors,p.shoulderWeights),base*4);structure.fill(e.index,base,base+n);
      for(let i=0;i<p.indices.length;i++)indices[idx+i]=p.indices[i]+base;
      spans.push({entry:e,first:idx,count:p.indices.length});idx+=p.indices.length;base+=n;
    }

@@ -1,6 +1,6 @@
 {
-  "version": "15b0801eb2f4bd3744bd2a8a",
-  "bytes": 102410474,
+  "version": "2ddaba75cbc2738f08ddbed2",
+  "bytes": 102418607,
   "files": [
     {
       "path": "academy/ACADEMY.md",
@@ -148,8 +148,8 @@
     },
     {
       "path": "engine/coach.js",
-      "bytes": 1996,
-      "sha256": "f54e52ac1e6c11d98481e73df2bc87417fb97bb9c2da0077e83ce921d3283f0b",
+      "bytes": 9693,
+      "sha256": "426fbebdace675f44b8e516c1dbe37762e22bc0a1836882fe7f071f1cefedf8b",
       "shell": true
     },
     {
@@ -160,8 +160,8 @@
     },
     {
       "path": "engine/gpu.js",
-      "bytes": 9611,
-      "sha256": "57f6ed66ff6cc25c64a1db667b6673672b4228a763bf4123e5ed05e015b14f7c",
+      "bytes": 9629,
+      "sha256": "38e21ef41125b82645cd30cd4b186ccf89336f7822ab61997026e8c9a271999d",
       "shell": true
     },
     {
@@ -190,8 +190,8 @@
     },
     {
       "path": "engine/rig.js",
-      "bytes": 7601,
-      "sha256": "ea94b4473eaf8841bb6b8a9b3608c39dceac3ac8ddd613b2c440719aff11eb16",
+      "bytes": 8001,
+      "sha256": "00286aa7dafc02d6bfbc670006859acaea28797f0d67767b66e3a4538b80b095",
       "shell": true
     },
     {
@@ -202,8 +202,8 @@
     },
     {
       "path": "engine/software.js",
-      "bytes": 8796,
-      "sha256": "2e968a594ff714440a7c5bfece9921aa7af655a6686168609f9554dc3f1e0dda",
+      "bytes": 8814,
+      "sha256": "bb74dd642b4ee6328f35d5abc19def9b822c55d77996b365897a58220d4f236d",
       "shell": true
     },
     {

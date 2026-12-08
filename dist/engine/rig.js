@@ -50,7 +50,7 @@ export function landmarks(specimen,normalize){
   return a;
 }
 // Returns packed [jointA, jointB, weightB, pad] as bytes. The two influences are normalized by the shader.
-export function skinFor(positions,entry,anchors){
+export function skinFor(positions,entry,anchors,shoulderWeights){
   const out=new Uint8Array(positions.length/3*4),kind=classify(entry), rigid=entry.system==='skeletal';
   const lr=/left|[_ .-]l$|^l[_ .-]/i.test(entry.name+' '+entry.id)?'L':/right|[_ .-]r$|^r[_ .-]/i.test(entry.name+' '+entry.id)?'R':null;
   const center=entry.center;
@@ -62,7 +62,14 @@ export function skinFor(positions,entry,anchors){
     const sideX = entry.bounds[0][0] * entry.bounds[1][0] > 0 ? center[0] : x;
     const s=Math.abs(sideX)>.001?(sideX>0?'L':'R'):(lr||'L'), ax=Math.abs(x), shoulder=anchors[s+'arm'],elbow=anchors[s+'fore'],hand=anchors[s+'hand'],hip=anchors[s+'leg'],knee=anchors[s+'shin'],ankle=anchors[s+'foot'];
     let k=kind,a='root',b='spine',w=0;
-    if(k==='body'){
+    if(shoulderWeights){
+      const armWeight=shoulderWeights[j/4]/255;
+      if(armWeight===1)k='armChain';
+      else if(armWeight>0){k='shoulderBlend';a='spine';b=s+'arm';w=armWeight;}
+      else if(y<hip[1]-.055)k='legChain';
+      else if(y<hip[1]+.045){k='pelvicBlend';a=s+'leg';b='root';w=zone(y,hip[1]-.005,.05);}
+      else k=y>anchors.neck[1]-.016?'headNeck':'core';
+    }else if(k==='body'){
       const armAtY=Math.abs(shoulder[0])+(Math.abs(hand[0])-Math.abs(shoulder[0]))*clamp((shoulder[1]-y)/(shoulder[1]-hand[1]),0,1);
       if(y>anchors.neck[1]-.016)k='headNeck';
       else if(y<shoulder[1]+.025&&y>hand[1]-.12&&ax>armAtY-.026)k='armChain';
