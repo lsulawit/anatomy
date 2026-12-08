@@ -41,7 +41,7 @@ export function landmarks(specimen,normalize){
   // When explicit joint landmarks are absent, estimate from actual long-bone bounding boxes.
   for(const side of ['L','R'])for(const [name,prox,dist] of [['humerus','arm','fore'],['radius','fore','hand'],['femur','leg','shin'],['tibia','shin','foot']]){
     const key=side+prox;if((specimen.joints||[]).length||name==='radius'&&a[key]===undefined)continue;
-    const bone=(specimen.parts||[]).find(p=>p.system==='skeletal'&&p.label?.toLowerCase().includes(name)&&p.bounds&&Math.sign((p.bounds[0][0]+p.bounds[1][0])*.5-normalize.origin[0])===(side==='L'?1:-1));
+    const bone=(specimen.parts||[]).find(p=>p.system==='skeletal'&&p.label?.toLowerCase().replace(/\b(left|right|l|r)\b|[()_]/g,'').trim()===name&&p.bounds&&Math.sign((p.bounds[0][0]+p.bounds[1][0])*.5-normalize.origin[0])===(side==='L'?1:-1));
     if(!bone)continue;const b=bone.bounds.map(p=>p.map((v,j)=>(v-normalize.origin[j])/normalize.height));
     const outward=side==='L'?1:-1,span=b[1][0]-b[0][0],ax=(b[0][0]+b[1][0])/2,z=(b[0][2]+b[1][2])/2;
     a[key]=[ax-(name==='humerus'||name==='radius'?span*.22*outward:0),b[1][1]-(b[1][1]-b[0][1])*.055,z];
@@ -57,7 +57,10 @@ export function skinFor(positions,entry,anchors){
   const belly=entry.system==='muscular'&&/biceps brachii|brachialis/i.test(entry.name);
   for(let i=0,j=0;i<positions.length;i+=3,j+=4){
     const x=rigid?center[0]:positions[i],y=rigid?center[1]:positions[i+1];
-    const s=lr||(x>=0?'L':'R'), ax=Math.abs(x), shoulder=anchors[s+'arm'],elbow=anchors[s+'fore'],hand=anchors[s+'hand'],hip=anchors[s+'leg'],knee=anchors[s+'shin'],ankle=anchors[s+'foot'];
+    // Some source names have reversed laterality. Bind unilateral geometry to
+    // the joint on its actual side, including the paired thenar meshes.
+    const sideX = entry.bounds[0][0] * entry.bounds[1][0] > 0 ? center[0] : x;
+    const s=Math.abs(sideX)>.001?(sideX>0?'L':'R'):(lr||'L'), ax=Math.abs(x), shoulder=anchors[s+'arm'],elbow=anchors[s+'fore'],hand=anchors[s+'hand'],hip=anchors[s+'leg'],knee=anchors[s+'shin'],ankle=anchors[s+'foot'];
     let k=kind,a='root',b='spine',w=0;
     if(k==='body'){
       const armAtY=Math.abs(shoulder[0])+(Math.abs(hand[0])-Math.abs(shoulder[0]))*clamp((shoulder[1]-y)/(shoulder[1]-hand[1]),0,1);

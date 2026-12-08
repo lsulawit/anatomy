@@ -1,3 +1,4 @@
+import {dressCoach} from './coach.js';
 import {SoftwareAtlas} from './software.js';
 import {AtlasGPU} from './gpu.js';
 import {readModel} from './gltf.js';
@@ -18,6 +19,11 @@ function manifest(path){
    const request=fetch(docURL(path)).then(r=>{if(!r.ok)throw Error(`Atlas index ${r.status}`);return r.json();}).catch(error=>{manifests.delete(path);throw error;});manifests.set(path,request);
  }return manifests.get(path);
 }
+// The two thumb flexor meshes in this source pack carry each other's IDs.
+const thumbFlexors = new Map([
+ ['ec_left_flexor_pollicis_brevis','ec_right_flexor_pollicis_brevis'],
+ ['ec_right_flexor_pollicis_brevis','ec_left_flexor_pollicis_brevis']
+]);
 function partSide(p){if(p.side)return p.side;const name=p.id+' '+p.label;if(/_l\b|\bleft\b|\(l\)/i.test(name))return 'left';if(/_r\b|\bright\b|\(r\)/i.test(name))return 'right';return 'midline';}
 function boundsOf(entries){const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(const e of entries)for(let i=0;i<3;i++){min[i]=Math.min(min[i],e.bounds[0][i]);max[i]=Math.max(max[i],e.bounds[1][i]);}return [min,max];}
 export class AtlasViewer{
@@ -40,10 +46,14 @@ export class AtlasViewer{
    this.clearBatches();this.entries=[];this.byId.clear();this.specimen=null;this.selection.clear();this.hidden.clear();this.isolated.clear();this.history=[];this.opacities.clear();this.region=null;this.side='both';this.alpha=1;this.section=null;this.spread=0;this.motion='rest';this.playing=false;this.transition=null;this.time=0;this.bones=null;this.reset(false);this.setStatus('loading','Loading anatomical index…');
    try{
      const json=await manifest(id==='ecorche'?'models/ecorche/manifest.json':'models/manifest.json');if(epoch!==this.serial)return false;
-     const specimen=json.specimens.find(s=>s.id===id);if(!specimen)throw Error('Unknown anatomical specimen');this.specimen=specimen;
+     const source=json.specimens.find(s=>s.id===(id==='coach'?'male':id));
+     const specimen=id==='coach'&&source?{...source,id,parts:source.parts.filter(p=>p.id==='skin')}:source;if(!specimen)throw Error('Unknown anatomical specimen');this.specimen=specimen;
      const [lo,hi]=specimen.bounds;this.normalize={height:hi[1]-lo[1],origin:[(lo[0]+hi[0])/2,lo[1],(lo[2]+hi[2])/2]};
-     this.whole=specimen.bounds.map(p=>this.normalized(p));this.anchors=landmarks(specimen,this.normalize);
-     this.entries=specimen.parts.map((p,index)=>{const bounds=p.bounds.map(v=>this.normalized(v));return {...p,index,id:p.id,name:p.label||p.en||p.id,termId:p.termId||p.topicId||null,side:partSide(p),bounds,center:midpoint(...bounds)};});
+     this.whole=specimen.bounds.map(p=>this.normalized(p));this.anchors=landmarks(source,this.normalize);
+     this.entries=specimen.parts.map((p,index)=>{const counterpart=id==='ecorche'&&thumbFlexors.get(p.id);
+       const sourceBounds=counterpart?specimen.parts.find(other=>other.id===counterpart).bounds:p.bounds;
+       const bounds=sourceBounds.map(v=>this.normalized(v));return {...p,index,id:p.id,name:p.label||p.en||p.id,termId:p.termId||p.topicId||null,side:partSide(p),bounds,center:midpoint(...bounds)};});
+     if(id==='coach')this.layers=new Set(['integument']);
      this.byId=new Map(this.entries.map(e=>[e.id,e]));this.partsByChunk=new Map(specimen.chunks.map(c=>[c.id,this.entries.filter(e=>e.chunk===c.id)]));this.gpu.initializeTable(this.entries);this.ready=true;this.materialDirty=true;this.invalidate();
      await this.syncChunks();if(epoch!==this.serial)return false;return this.status.state!=='error';
    }catch(error){if(epoch!==this.serial||error.name==='AbortError')return false;this.setStatus('error',String(error.message||error));throw error;}
@@ -61,7 +71,7 @@ export class AtlasViewer{
  entryAlpha(e){return this.opacities.get(e.id)??this.alpha;}
  offset(e){if(!this.spread)return [0,0,0];const d=sub(e.center,[0,.51,0]),v=unit([d[0]*2.05,d[1]*.55,d[2]*2.4]);return scale(v,this.spread*(.075+.13*Math.min(1,Math.hypot(...d)*1.8)));}
  plane(){if(!this.section||!this.whole)return [0,0,0,10];const k={x:0,y:1,z:2}[this.section.axis]??1,n=[0,0,0],value=clamp(this.section.value??.5,0,1),sign=this.section.flip?-1:1;n[k]=sign;return [...n,sign*(this.whole[0][k]+(this.whole[1][k]-this.whole[0][k])*value)];}
- lodFor(chunk){if(this.gpu?.software)return 'low';const high=this.quality==='ultra'||this.quality==='high'||(this.quality==='medium'&&this.isolated.size>0);return high&&chunk.high?'high':'low';}
+ lodFor(chunk){if(this.gpu?.software)return 'low';if(this.specimen?.id==='coach'&&chunk.high)return 'high';const high=this.quality==='ultra'||this.quality==='high'||(this.quality==='medium'&&this.isolated.size>0);return high&&chunk.high?'high':'low';}
  async syncChunks(){
    if(!this.specimen||!this.gpu)return;const epoch=this.serial,revision=++this.revision;
    const relevant=this.specimen.chunks.filter(c=>this.partsByChunk.get(c.id)?.some(e=>this.visible(e)));
@@ -88,6 +98,10 @@ export class AtlasViewer{
    const parts=await readModel(docURL(chunk[tier]||chunk.high),this.normalize,{signal:this.abort.signal});
    if(epoch!==this.serial||this.disposed)return;await nextPaint();
    if(epoch!==this.serial||this.disposed||this.lodFor(chunk)!==tier||!this.partsByChunk.get(chunk.id)?.some(e=>this.visible(e)))return;
+   if(this.specimen.id==='ecorche'&&chunk.region==='hand'){
+     for(const part of parts)part.name=thumbFlexors.get(part.name)||part.name;
+   }
+   if(this.specimen.id==='coach'){const skin=parts.find(p=>p.name==='skin');if(skin)dressCoach(skin);}
    const batch=this.gpu.createBatch(parts,this.byId,this.anchors);batch.tier=tier;
    const old=this.loaded.get(chunk.id);if(old)this.gpu.releaseBatch(old);this.loaded.set(chunk.id,batch);this.failed.delete(chunk.id+'-'+tier);this.materialDirty=true;this.invalidate();
  }

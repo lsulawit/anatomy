@@ -31,8 +31,39 @@ precision highp float;
 in vec3 vWorld;in vec3 vRest;in vec3 vNormal;in vec3 vColor;
 uniform vec3 uEye;flat in vec4 vBase;flat in vec4 vHighlight;flat in vec4 vFibre;flat in vec3 vPick;flat in float vAlpha;
 uniform vec4 uClip;
-uniform bool uPicking;uniform bool uReflection;uniform bool uInk;
+uniform bool uCoach;uniform bool uPicking;uniform bool uReflection;uniform bool uInk;
 out vec4 frag;
+// Continuous patterns keep garment seams legible at either mesh resolution.
+vec3 sportsMaterial(vec3 p) {
+ float x=abs(p.x), y=p.y;
+ bool arm=x>.112 && y>.41;
+ vec3 skin=vec3(.57,.295,.19), navy=vec3(.021,.035,.071), mint=vec3(.43,.82,.64), teal=vec3(.012,.16,.18);
+ float hairline=.941+.019*tanh(p.z*40.)+.005*sin(p.x*68.);
+ if(y>hairline){
+   float locks=.5+.5*sin(790.*p.x+250.*y-170.*p.z+sin(p.x*85.));
+   return mix(vec3(.017,.010,.009),vec3(.050,.026,.016),locks);
+ }
+ if(y<.046)return y<.014?navy:vec3(.76,.79,.70);
+ float collar=min(.843,.814+1.1*x);
+ if((!arm || y>.735)&&y>.529&&y<collar){
+   float stripe=abs(y-(.705+.27*p.x));
+   if(stripe<.004 || abs(y-collar)<.003 || (arm&&y<.741))return mint;
+   return teal*(.94+.06*cos(360.*p.x));
+ }
+ if(!arm&&y>.347&&y<=.534)return y>.523 || (x>.088&&x<.091)?teal:navy;
+ if(y>.87&&p.z>.022){
+   float eyeX=(x-.018)/.009;
+   float brow=.936+.002*(1.-eyeX*eyeX)+.001*eyeX;
+   if(abs(eyeX)<1.&&abs(y-brow)<.0015*(1.-.45*abs(eyeX)))return vec3(.055,.028,.018);
+   float lid=.927+.001*eyeX;
+   if(eyeX*eyeX+pow((y-lid)/.0028,2.)<1.) {
+     float iris=length(vec2(x-.018,y-lid));
+     return iris<.0027?vec3(.029,.018,.014):vec3(.70,.61,.49);
+   }
+   if(x<.012&&abs(y-(.895+.0014*pow(x/.012,2.)))<.0015)return vec3(.34,.11,.09);
+ }
+ return skin;
+}
 float specGGX(vec3 n,vec3 v,vec3 l,float r){
   vec3 h=normalize(v+l);float nv=max(dot(n,v),.001),nl=max(dot(n,l),0.),nh=max(dot(n,h),0.),hv=max(dot(h,v),0.);
   float ar=r*r,ar2=ar*ar,t=nh*nh*(ar2-1.)+1.,D=ar2/max(.001,3.14159*t*t),k=(r+1.)*(r+1.)*.125;
@@ -46,7 +77,7 @@ void main(){
  vec3 n=normalize(vNormal);vec3 view=normalize(uEye-vWorld);
  vec3 key=normalize(vec3(-.55,.84,1.1)), fill=normalize(vec3(.65,.18,.70)),rim=normalize(vec3(.78,.55,-.66));
  float ndl=max(dot(n,key),0.),secondary=max(dot(n,fill),0.),back=max(dot(n,rim),0.);
- vec3 base=vColor*vBase.rgb;
+ vec3 base=uCoach?sportsMaterial(vRest):vColor*vBase.rgb;
  float fibreMask=vFibre.w*smoothstep(.012,.095,base.r-base.g);
  float coord=dot(vRest,vFibre.xyz)*3200.+sin(dot(vRest,vec3(42.,33.,27.))*2.)*.7;
  float fine=sin(coord)*exp(-0.15*fwidth(coord)*fwidth(coord));

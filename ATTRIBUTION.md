@@ -22,3 +22,5 @@
 Clinical, anatomy, TCM and question citations are attached to the corresponding lessons in dist/data/sources.js, the muscle records and dist/academy/questions.js. Third-party anatomical materials and references are credited for their contributions; the source organizations do not endorse this app.
 
 Anuphan and Space Grotesk (Google Fonts), SIL Open Font License 1.1. Subset WOFF files and accompanying license texts are in dist/ui/fonts/.
+
+The Lucky sports coach adapts the credited Open Anatomy male body surface with original hair styling, sportswear, colors and approximate motion weights. The adapted surface is provided under CC BY 4.0.

@@ -1,6 +1,6 @@
 {
-  "version": "9204f0f67b5f85ffb08c90ad",
-  "bytes": 102402208,
+  "version": "15b0801eb2f4bd3744bd2a8a",
+  "bytes": 102410474,
   "files": [
     {
       "path": "academy/ACADEMY.md",
@@ -147,6 +147,12 @@
       "shell": true
     },
     {
+      "path": "engine/coach.js",
+      "bytes": 1996,
+      "sha256": "f54e52ac1e6c11d98481e73df2bc87417fb97bb9c2da0077e83ce921d3283f0b",
+      "shell": true
+    },
+    {
       "path": "engine/gltf.js",
       "bytes": 6594,
       "sha256": "54cc7e77d5a0697b4f4a531a330640c6b574975872ee7d973c654881316b3c13",
@@ -154,8 +160,8 @@
     },
     {
       "path": "engine/gpu.js",
-      "bytes": 9540,
-      "sha256": "7f5a0e64b1437fdfa08b7770ef6a9e354864b76f9d1a219cdadb7791a95acb4f",
+      "bytes": 9611,
+      "sha256": "57f6ed66ff6cc25c64a1db667b6673672b4228a763bf4123e5ed05e015b14f7c",
       "shell": true
     },
     {
@@ -184,14 +190,14 @@
     },
     {
       "path": "engine/rig.js",
-      "bytes": 7299,
-      "sha256": "d4434fa40ad85164246cd16dcc5a581a1e956928c60cd7039f6c922b5f1737c6",
+      "bytes": 7601,
+      "sha256": "ea94b4473eaf8841bb6b8a9b3608c39dceac3ac8ddd613b2c440719aff11eb16",
       "shell": true
     },
     {
       "path": "engine/shaders.js",
-      "bytes": 5800,
-      "sha256": "be25d6eda48fbe8780a628de69174ec5a0564e1d05574d9fa5a4bb3627aa5fea",
+      "bytes": 7145,
+      "sha256": "a1eac4e9e2e4965a33e701a86e61e7a14c226dfe677ae2a72512e50a90c3836c",
       "shell": true
     },
     {
@@ -202,14 +208,14 @@
     },
     {
       "path": "engine/viewer.js",
-      "bytes": 21953,
-      "sha256": "15a11e3ec79e885f4256d8f09c1dde858c285c07c48d246d29eacfdcd6c4ef06",
+      "bytes": 22906,
+      "sha256": "133a426db08bb7b9238211296b845ed4be0ed18f44a39806f18d95df731641e0",
       "shell": true
     },
     {
       "path": "index.html",
-      "bytes": 6506,
-      "sha256": "cc99f28d377facae532a8332bb51d0236f1a7fa96cdf6fac307f4a164594a703",
+      "bytes": 6597,
+      "sha256": "861d28985325acf626f3dd83fb251033227790f985ab8b2fce18056e9fb64a38",
       "shell": true
     },
     {
@@ -658,8 +664,8 @@
     },
     {
       "path": "ui/app.js",
-      "bytes": 34546,
-      "sha256": "d6eabfaccb2411c71edb3e6b3e5cd5340d637c9625da11f0ecc6bd560acfaa62",
+      "bytes": 35164,
+      "sha256": "79569877d4424e7062a895030bc4655513d9dcb8c9ab73565fbd58a40507e86b",
       "shell": true
     },
     {
@@ -718,8 +724,8 @@
     },
     {
       "path": "ui/studio.css",
-      "bytes": 3112,
-      "sha256": "7cf5b7db5b0ca78fc606e374ec6b81c3a02bc31066fd0af46e74bd3844763989",
+      "bytes": 6002,
+      "sha256": "da926964c6199960ee34a76e30cd5d82df79313c284bc2e385202d2310d7e4e8",
       "shell": true
     }
   ]
