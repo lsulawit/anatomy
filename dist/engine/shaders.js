@@ -5,7 +5,7 @@ precision highp float;
 in vec3 aPosition; in vec3 aNormal; in vec3 aColor; in vec4 aSkin; in float aEntry;
 uniform highp sampler2D uTable;
 flat out vec4 vBase; flat out vec4 vHighlight; flat out vec4 vFibre; flat out vec3 vPick; flat out float vAlpha;
-uniform mat4 uVP; uniform mat4 uBones[16]; uniform bool uAnimated;
+uniform mat4 uVP; uniform mat4 uBones[16]; uniform vec4 uRot[16];uniform vec2 uFlex; uniform vec3 uPivot[16]; uniform bool uAnimated;
 uniform bool uReflection;
 out vec3 vWorld; out vec3 vRest; out vec3 vNormal; out vec3 vColor;
 void main(){
@@ -15,8 +15,12 @@ void main(){
   vec3 p=aPosition,n=aNormal;
   if(uAnimated){
     int i=int(aSkin.x+0.5),j=int(aSkin.y+0.5);float w=aSkin.z/255.;
-    mat4 skin=uBones[i]*(1.-w)+uBones[j]*w;
-    p=(skin*vec4(p,1.)).xyz;n=mat3(skin)*n;
+    p+=n*(.0028*aSkin.w/255.)*(aPosition.x>=0.?uFlex.y:uFlex.x);
+    vec4 a=uRot[i],b=uRot[j];if(dot(a,b)<0.)b=-b;
+    vec4 q=normalize(mix(a,b,w));vec3 pivot=uPivot[max(i,j)],d=p-pivot;
+    vec3 worldPivot=mix((uBones[i]*vec4(pivot,1.)).xyz,(uBones[j]*vec4(pivot,1.)).xyz,w);
+    p=worldPivot+d+2.*cross(q.xyz,cross(q.xyz,d)+q.w*d);
+    n+=2.*cross(q.xyz,cross(q.xyz,n)+q.w*n);
   }
   p+=mod.xyz;vWorld=p;vRest=aPosition;vNormal=n;vColor=aColor;
   if(uReflection)p.y=-.009-p.y;
@@ -46,7 +50,9 @@ void main(){
  float fibreMask=vFibre.w*smoothstep(.012,.095,base.r-base.g);
  float coord=dot(vRest,vFibre.xyz)*3200.+sin(dot(vRest,vec3(42.,33.,27.))*2.)*.7;
  float fine=sin(coord)*exp(-0.15*fwidth(coord)*fwidth(coord));
- base*=1.+fibreMask*.06*fine;
+ base*=1.+fibreMask*.11*fine;
+ float wrap=max(0.,(dot(n,key)+.34)/1.34)-ndl;
+ base+=fibreMask*wrap*vec3(.058,.012,.008);
  float hemi=.26+.17*(n.y*.5+.5);float facing=clamp(dot(n,view),0.,1.);
  vec3 diffuse=base*(vec3(.94,.99,1.08)*hemi+vec3(1.24,1.06,.91)*ndl+vec3(.53,.66,.75)*secondary*.64);
  float spec=specGGX(n,view,key,vBase.w);vec3 color=diffuse+vec3(1.,.92,.80)*spec*.57;

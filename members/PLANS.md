@@ -1,0 +1,8 @@
+# Membership on Vercel
+Click the member link in the atlas to open the Google account dialog. New Google identities receive a Premium trial until 72 hours after Firebase account creation. Free users can explore the Atlas and Motion Lab. The server checks access before returning each guided lesson and marking an answer. Pro includes shoulder, elbow and thorax. Premium adds pelvis, knee and eye.
+
+Set FIREBASE_PROJECT_ID and FIREBASE_API_KEY in Vercel Production. Enable Google in Firebase Authentication and authorize the exact production web hostname. Sign-in and registration use the same Google account chooser. Returning users keep their Firebase identity.
+
+For subscriptions, create four recurring Stripe prices (Pro monthly/yearly, Premium monthly/yearly) and configure the Stripe customer portal. In Vercel set STRIPE_SECRET_KEY, STRIPE_PRICE_PRO_MONTH, STRIPE_PRICE_PRO_YEAR, STRIPE_PRICE_PREMIUM_MONTH, STRIPE_PRICE_PREMIUM_YEAR. Redeploy. A missing price disables its checkout. The merchant sets the currency and amounts in Stripe. Checkout shows the price before confirming. Paid subscriptions start when purchased, including during an active free trial. Billing, cancellation and plan changes are handled in the portal. Stripe subscription search may take time to reflect payment or cancellation. Trial expiration does not create a charge.
+
+Use Stripe test mode to verify all four prices, portal cancellation and entitlement changes before enabling live prices. No real purchases or live Google sign-ins were performed during this release. Previous manually granted passes continue to use the D1 environment settings, with existing orders at /member-orders.html.

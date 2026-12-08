@@ -13,6 +13,7 @@ function classify(entry){
   if(/cervical vertebra|atlas vertebra|axis vertebra/.test(name))return 'neck';
   if(/sacrum|coccyx|hip bone|pubis|ilium|ischium|pelvic girdle|pelvis/.test(name))return 'root';
   if(/glute|psoas|iliacus|piriform|quadratus femoris|obturator|tensor fasciae/.test(name))return 'hipMuscle';
+  if(/(?:extensor|flexor) digitorum longus|(?:extensor|flexor) hallucis longus/.test(name))return 'lowerLeg';
   if(/wrist|carpal|phalange.*hand|hand|thumb|finger|thenar|lumbrical.*hand|metacarp/.test(name)||region==='hand')return 'hand';
   if(/calcane|tarsal|navicular|talus|cuneiform|cuboid|phalange.*foot|metatars|toe|hallucis|digitorum brevis|foot/.test(name)||region==='foot')return 'foot';
   if(/biceps brachii|triceps brachii|brachialis|coracobrach|humerus/.test(name))return 'upperArm';
@@ -53,6 +54,7 @@ export function skinFor(positions,entry,anchors){
   const out=new Uint8Array(positions.length/3*4),kind=classify(entry), rigid=entry.system==='skeletal';
   const lr=/left|[_ .-]l$|^l[_ .-]/i.test(entry.name+' '+entry.id)?'L':/right|[_ .-]r$|^r[_ .-]/i.test(entry.name+' '+entry.id)?'R':null;
   const center=entry.center;
+  const belly=entry.system==='muscular'&&/biceps brachii|brachialis/i.test(entry.name);
   for(let i=0,j=0;i<positions.length;i+=3,j+=4){
     const x=rigid?center[0]:positions[i],y=rigid?center[1]:positions[i+1];
     const s=lr||(x>=0?'L':'R'), ax=Math.abs(x), shoulder=anchors[s+'arm'],elbow=anchors[s+'fore'],hand=anchors[s+'hand'],hip=anchors[s+'leg'],knee=anchors[s+'shin'],ankle=anchors[s+'foot'];
@@ -79,6 +81,7 @@ export function skinFor(positions,entry,anchors){
     else if(k==='shoulderBase'){a=b='spine';}
     else if(k==='core'){a='root';b='spine';w=rigid?Number(y>anchors.spine[1]):zone(y,anchors.spine[1],.088);}
     out[j]=index[a];out[j+1]=index[b];out[j+2]=Math.round(255*w);
+    if(belly){const t=clamp((y-entry.bounds[0][1])/Math.max(.001,entry.bounds[1][1]-entry.bounds[0][1]),0,1);out[j+3]=Math.round(255*Math.sin(Math.PI*t)**2);}
   }
   return out;
 }

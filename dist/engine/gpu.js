@@ -1,3 +1,4 @@
+import {palette} from './pivot-skin.js';
 // One vertex array and one draw per anatomical region in the common full-body path.
 // Each vertex retains its structure ID, including in the hardware picking pass.
 import {createProgram,atlasVS,atlasFS,floorVS,floorFS} from './shaders.js';
@@ -14,7 +15,7 @@ export class AtlasGPU{
  constructor(gl){
    this.gl=gl;this.program=createProgram(gl,atlasVS,atlasFS);this.floorProgram=createProgram(gl,floorVS,floorFS);
    this.a=Object.fromEntries(['aPosition','aNormal','aColor','aSkin','aEntry'].map(k=>[k,gl.getAttribLocation(this.program,k)]));
-   this.u=Object.fromEntries(['uVP','uBones[0]','uAnimated','uReflection','uEye','uClip','uPicking','uInk','uTable'].map(k=>[k,gl.getUniformLocation(this.program,k)]));
+   this.u=Object.fromEntries(['uVP','uRot[0]','uFlex','uPivot[0]','uBones[0]','uAnimated','uReflection','uEye','uClip','uPicking','uInk','uTable'].map(k=>[k,gl.getUniformLocation(this.program,k)]));
    this.table=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.table);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
    this.floorVAO=gl.createVertexArray();gl.bindVertexArray(this.floorVAO);this.floorBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.floorBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
    const loc=gl.getAttribLocation(this.floorProgram,'aCorner');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);this.floorVP=gl.getUniformLocation(this.floorProgram,'uVP');gl.bindVertexArray(null);
@@ -79,7 +80,7 @@ export class AtlasGPU{
    if(viewer.materialDirty){this.updateTable(viewer);for(const b of batches)this.updateCommands(b,viewer);viewer.materialDirty=false;}
    gl.useProgram(this.program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.table);gl.uniform1i(this.u.uTable,0);gl.uniformMatrix4fv(this.u.uVP,false,vp);
    gl.uniform1i(this.u.uInk,viewer.ink?1:0);gl.uniform3fv(this.u.uEye,eye);gl.uniform1i(this.u.uPicking,pick?1:0);gl.uniform1i(this.u.uAnimated,viewer.motion==='rest'&&!viewer.transition?0:1);
-   if(viewer.bones)gl.uniformMatrix4fv(this.u['uBones[0]'],false,viewer.bones.flat);gl.uniform4fv(this.u.uClip,viewer.plane());
+   if(viewer.bones){const p=palette(viewer);gl.uniformMatrix4fv(this.u['uBones[0]'],false,p.m);gl.uniform4fv(this.u['uRot[0]'],p.q);gl.uniform2fv(this.u.uFlex,p.flex);gl.uniform3fv(this.u['uPivot[0]'],p.pivot);}gl.uniform4fv(this.u.uClip,viewer.plane());
    const draw=(batch,spans)=>{gl.bindVertexArray(batch.vao);for(const s of spans)gl.drawElements(gl.TRIANGLES,s.count,batch.type,s.first*batch.bytes);};
    gl.uniform1i(this.u.uReflection,0);gl.disable(gl.BLEND);gl.depthMask(true);
    for(const b of batches)draw(b,b.commands);

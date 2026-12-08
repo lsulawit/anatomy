@@ -11,7 +11,7 @@ const includes=(r,q)=>[r.zh,r.en,r.py,r.th,r.label,r.id].some(v=>norm(v).include
 const btn=(id,ic,title)=>`<button id="${id}" class="tool" title="${title}" aria-label="${title}">${icon(ic,18)}</button>`;
 const labels={ecorche:'Écorché · Musculoskeletal',male:'Male · Whole-body atlas',female:'Female · Whole-body atlas'};
 const pages={atlas:['ANATOMICAL ATLAS','Anatomy Explorer','แตะโครงสร้างบนโมเดล เพื่อดูชื่อ ตำแหน่ง และหน้าที่'],motion:['MOVEMENT STUDIES','Motion Lab','เลือกท่าและเลื่อนไทม์ไลน์ เพื่อศึกษาการเคลื่อนไหวของข้อต่อ'],clinical:['CLINICAL ANATOMY','Clinical Atlas','เปรียบเทียบโครงสร้างปกติกับตำแหน่งที่เกี่ยวข้องกับพยาธิสภาพ'],tcm:['TRADITIONAL CHINESE MEDICINE','Meridian Studio','ศึกษาเส้นลมปราณและตำแหน่งจุดอ้างอิงตามทฤษฎีแพทย์จีน'],academy:['LEARNING LAB','Anatomy Academy','ฝึกคำศัพท์ ระบุตำแหน่ง และทบทวนคำที่ถึงกำหนด'],tutor:['KNOWLEDGE BASE','Atlas Tutor','ค้นคำอธิบายจากฐานความรู้ภายในเว็บไซต์'],notes:['STUDY JOURNAL','Anatomy Notes','จดและวาดบนมุมมองที่กำลังศึกษา']};
-let inkStyle=true;try{inkStyle=localStorage.getItem('lucky-ink')!=='off'}catch{}
+let inkStyle=false;try{inkStyle=localStorage.getItem('lucky-ink')==='on'}catch{}
 let mode='atlas',kind='ecorche',specs={},activeLayers=new Set(['muscular','skeletal','sensory']),picked=null,record=null,clean=null,showLabels=true,marker=null;
 let viewer,second=null,loadID=0,ready=false,isolated=false,motion='rest',frame={},lastSig='',pickGame=null,quality=innerWidth<900?'low':'medium';
 let opacity=1,clipping=null,separation=0,side='both',tool='orbit',statusTimer;

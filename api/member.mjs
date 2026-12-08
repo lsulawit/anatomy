@@ -1,3 +1,4 @@
+import {plans} from '../members/server/plans.mjs';
 import worker from '../members/dist/server/index.js';
 const deny=(message,status)=>{throw Object.assign(new Error(message),{status})};
 // Firebase manages the Google popup, token refresh and sign-out. Verify its short-lived
@@ -36,12 +37,16 @@ export default async function handler(req,res){
  const projectId=env.FIREBASE_PROJECT_ID?.trim(),apiKey=env.FIREBASE_API_KEY?.trim();
  const config=projectId&&apiKey?{projectId,apiKey,authDomain:projectId+'.firebaseapp.com'}:null;
  if(route==='google/config')return res.status(200).json(config);
- if(typeof route!=='string'||!['home','register','order','cancel','check','admin/shop','admin/resolve','lesson'].includes(route.split('?')[0]))return res.status(404).json({error:'ไม่พบรายการ'});
+ if(typeof route!=='string'||!['plans','plan-lesson','plan-checkout','plan-portal','home','register','order','cancel','check','admin/shop','admin/resolve','lesson'].includes(route.split('?')[0]))return res.status(404).json({error:'ไม่พบรายการ'});
  const origin='https://'+req.headers.host;
  if(req.method==='POST'&&req.headers.origin!==origin)return res.status(403).json({error:'คำขอไม่ถูกต้อง'});
  const token=req.headers.authorization;
  const user=token?await googleIdentity(token.startsWith('Bearer ')?token.slice(7):'',projectId):null;
  const dbReady=env.CF_ACCOUNT_ID&&env.D1_DATABASE_ID&&env.D1_API_TOKEN;
+ if(['plans','plan-lesson','plan-checkout','plan-portal'].includes(route)){
+  if(route!=='plans' && req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
+  return res.status(200).json(await plans({env,user,token,route,method:req.method,origin,body:req.body,db:dbReady?database(config,env):null}));
+ }
  if(!config||!dbReady){
   if(route!=='home'||req.method!=='GET')return res.status(503).json({error:'ร้านกำลังเชื่อมระบบ Pro'});
   return res.status(200).json({authenticated:!!user,viaGoogle:!!user,googleEmail:user?.email,member:user?{email:user.email,pro:false}:null,atlasURL:'/',admin:false,orders:[],completed:[],chapters:[],offer:null});

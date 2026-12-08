@@ -1,0 +1,52 @@
+const dialog=document.createElement('dialog');
+dialog.className='account-dialog';
+dialog.setAttribute('aria-label','บัญชีและแพ็กเกจ');
+document.body.append(dialog);
+const css=document.createElement('link');css.rel='stylesheet';css.href='/ui/membership.css';document.head.append(css);
+let auth,tools,state,period='month',mode='login',busy=false,setupError='',generation=0;
+const escape=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+async function api(route,body){
+ const headers={};if(auth?.currentUser)headers.Authorization='Bearer '+await auth.currentUser.getIdToken();
+ if(body)headers['Content-Type']='application/json';
+ const r=await fetch('/api/member?route='+encodeURIComponent(route),{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ const d=await r.json();if(!r.ok)throw Error(d.error||'โหลดไม่สำเร็จ');return d;
+}
+const card=(tier,title,desc)=>'<section class="ac-card"><strong>'+title+'</strong><p>'+desc+'</p>'+(tier==='free'?'<small>เข้าเรียนได้ทันที</small>':'<button data-act="buy" data-id="'+tier+'" '+(state.options[tier+'_'+period]?'':'disabled')+'>'+(state.options[tier+'_'+period]?'ดูราคาและสมัคร':'ยังไม่เปิดรับชำระ')+'</button>')+'</section>';
+const close='<button class="ac-close" data-act="close" aria-label="ปิด">×</button>';
+function draw(){
+ const logged=!!state.email,trial=state.trialUntil>Date.now();
+ dialog.innerHTML=close+'<h2>'+(logged?'บัญชีของฉัน':mode==='login'?'เข้าสู่ระบบ':'สร้างบัญชี')+'</h2>'+
+ (logged?'<p>'+escape(state.email)+' · '+escape(state.tier.toUpperCase())+'</p>'+(trial?'<p>ทดลอง Premium ถึง '+new Date(state.trialUntil).toLocaleString('th-TH')+'</p>':'')+'<button data-act="logout">ออกจากระบบ</button>':
+ '<div class="ac-row"><button aria-pressed="'+(mode==='login')+'" data-act="login">เข้าสู่ระบบ</button><button aria-pressed="'+(mode==='register')+'" data-act="register">สมัครสมาชิก</button></div><p>บัญชีใหม่ทดลอง Premium 3 วัน โดยไม่ต้องใส่บัตร</p><button class="ac-primary" data-act="google" '+(tools?'':'disabled')+'>'+(mode==='login'?'เข้าสู่ระบบ':'สมัครสมาชิก')+'ด้วย Google</button>'+(setupError?'<small>'+escape(setupError)+'</small>':''))+
+ '<h3>เลือกแพ็กเกจ</h3><div class="ac-row"><button data-act="month" aria-pressed="'+(period==='month')+'">รายเดือน</button><button data-act="year" aria-pressed="'+(period==='year')+'">รายปี</button></div><div class="ac-cards">'+
+ card('free','Free','หมุนโมเดล 3D และฝึก Motion Lab')+card('pro','Pro','เพิ่มบทฝึกไหล่ ศอก และทรวงอก')+card('premium','Premium','ครบ 6 บท รวมเชิงกราน เข่า และตา')+'</div>'+
+ (state.manage?'<button data-act="portal">จัดการแพ็กเกจและการต่ออายุ</button>':'')+
+ '<p><small>ครบ 3 วันกลับเป็น Free อัตโนมัติ หากซื้อก่อนครบกำหนด แพ็กเกจที่ซื้อเริ่มทันที</small></p><h3>บทฝึกสมาชิก</h3><div class="ac-lessons">'+state.lessons.map(l=>'<button data-act="lesson" data-id="'+l.id+'">'+escape(l.title)+' <small>'+((state.tier==='premium'||state.tier===l.tier)?'เปิดเรียน':'🔒 '+l.tier.toUpperCase())+'</small></button>').join('')+'</div><p role="status"></p>';
+}
+async function open(){
+ if(!dialog.open)dialog.showModal();const seq=++generation;dialog.innerHTML=close+'<p>กำลังโหลดบัญชี…</p>';
+ try{
+  const config=await api('google/config');
+  if(config&&!auth){try{const base='https://www.gstatic.com/firebasejs/11.10.0/';const [app,sdk]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]);auth=sdk.getAuth(app.getApps()[0]||app.initializeApp(config));await auth.authStateReady();tools=sdk}catch{setupError='เชื่อมต่อ Google ไม่สำเร็จ กรุณาโหลดใหม่'}}
+  if(!config)setupError='ร้านกำลังเปิดใช้ Google Login';
+  const next=await api('plans');if(seq!==generation)return;state=next;draw();
+ }catch{if(seq===generation)dialog.innerHTML=close+'<p>โหลดแพ็กเกจไม่สำเร็จ</p><button data-act="retry">ลองอีกครั้ง</button>'}
+}
+dialog.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const act=b.dataset.act,id=b.dataset.id;
+ if(act==='close'){dialog.close();return}if(busy)return;busy=true;b.disabled=true;
+ try{
+ if(['login','register'].includes(act)){mode=act;draw()}
+ else if(['month','year'].includes(act)){period=act;draw()}
+ else if(act==='retry')await open();
+ else if(act==='google'){await tools.signInWithPopup(auth,new tools.GoogleAuthProvider());await open()}
+ else if(act==='logout'){await tools.signOut(auth);await open()}
+ else if(act==='buy'||act==='portal'){if(!state.email)throw Error('เข้าสู่ระบบด้วย Google ก่อนเลือกแพ็กเกจ');const d=await api(act==='buy'?'plan-checkout':'plan-portal',{choice:id+'_'+period});location.assign(d.url)}
+ else if(act==='lesson'){
+  const d=await api('plan-lesson',{id});dialog.innerHTML=close+'<button data-act="back">← แพ็กเกจ</button><h2>'+escape(d.th)+'</h2><ol>'+d.steps.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ol><h3>'+escape(d.question)+'</h3>'+d.ids.map(a=>'<button data-act="answer" data-id="'+id+'" data-answer="'+a+'">'+escape(a)+'</button>').join(' ')+'<p role="status"></p>';
+ }else if(act==='answer'){const d=await api('plan-lesson',{id,answer:b.dataset.answer});dialog.querySelector('[role=status]').textContent=d.correct?'ถูกต้อง':'ลองอีกครั้ง'}
+ else if(act==='back')draw();
+ }catch(x){const el=dialog.querySelector('[role=status]');if(el)el.textContent=x.message}finally{busy=false;b.disabled=false}
+});
+document.querySelectorAll('a.member-link,[data-membership]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+if(document.body.dataset.account==='open')open();

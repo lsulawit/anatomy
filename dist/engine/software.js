@@ -1,3 +1,4 @@
+import {palette,jointMatrix} from './pivot-skin.js';
 // Software fallback for real GLB geometry. Each visible source triangle is projected and
 // depth-tested. The same per-pixel structure ID buffer serves pointer picking.
 import {skinFor} from './rig.js';
@@ -51,15 +52,15 @@ export class SoftwareAtlas{
   }ctx.restore();
  }
  projectMesh(span,viewer,m,width,height,clip,view){
-  const s=span.soft,e=span.entry,p=s.positions,n=s.normals,c=s.colors,t=s.projected,rgb=s.shaded,sk=s.skin,offset=viewer.offset(e),bones=viewer.bones?.flat;
+  const s=span.soft,e=span.entry,p=s.positions,n=s.normals,c=s.colors,t=s.projected,rgb=s.shaded,sk=s.skin,offset=viewer.offset(e),bones=palette(viewer);
   const role=viewer.showRoles?roleFor(e,viewer.motion):null, highlight=role?roleTints[role]:viewer.selection.has(e.id)?selectedTint:null, f=role?.83:highlight?.40:0;
   const hx=-.345+view[0],hy=.528+view[1],hz=.774+view[2],hlen=1/(Math.hypot(hx,hy,hz)||1);
   for(let i=0,j=0;i<p.length;i+=3,j+=4){
     let x=p[i],y=p[i+1],z=p[i+2],nx=n[i]/127,ny=n[i+1]/127,nz=n[i+2]/127;
-    if(bones){const a=sk[j]*16,b=sk[j+1]*16,k=sk[j+2]/255,l=1-k;
-      const m0=bones[a]*l+bones[b]*k,m1=bones[a+1]*l+bones[b+1]*k,m2=bones[a+2]*l+bones[b+2]*k,m4=bones[a+4]*l+bones[b+4]*k,m5=bones[a+5]*l+bones[b+5]*k,m6=bones[a+6]*l+bones[b+6]*k,m8=bones[a+8]*l+bones[b+8]*k,m9=bones[a+9]*l+bones[b+9]*k,m10=bones[a+10]*l+bones[b+10]*k;
-      const tx=m0*x+m4*y+m8*z+bones[a+12]*l+bones[b+12]*k,ty=m1*x+m5*y+m9*z+bones[a+13]*l+bones[b+13]*k;
-      z=m2*x+m6*y+m10*z+bones[a+14]*l+bones[b+14]*k;x=tx;y=ty;
+    if(bones){const swell=.0028*sk[j+3]/255*bones.flex[x>=0?1:0];x+=nx*swell;y+=ny*swell;z+=nz*swell;const m=jointMatrix(bones,sk[j],sk[j+1],sk[j+2]);
+      const [m0,m1,m2,,m4,m5,m6,,m8,m9,m10]=m;
+      const tx=m0*x+m4*y+m8*z+m[12],ty=m1*x+m5*y+m9*z+m[13];
+      z=m2*x+m6*y+m10*z+m[14];x=tx;y=ty;
       const vx=m0*nx+m4*ny+m8*nz,vy=m1*nx+m5*ny+m9*nz;nz=m2*nx+m6*ny+m10*nz;nx=vx;ny=vy;
     }
     x+=offset[0];y+=offset[1];z+=offset[2];const cw=m[3]*x+m[7]*y+m[11]*z+m[15],iw=cw>.001?1/cw:0;

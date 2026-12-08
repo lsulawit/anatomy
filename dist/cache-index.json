@@ -1,6 +1,6 @@
 {
-  "version": "1a75c510e8158b165ad38006",
-  "bytes": 102374182,
+  "version": "9204f0f67b5f85ffb08c90ad",
+  "bytes": 102402208,
   "files": [
     {
       "path": "academy/ACADEMY.md",
@@ -154,8 +154,8 @@
     },
     {
       "path": "engine/gpu.js",
-      "bytes": 9342,
-      "sha256": "0a15ff0f83adde8b73728b2c651a2ad2f4218ed881f23934331c89538bced26c",
+      "bytes": 9540,
+      "sha256": "7f5a0e64b1437fdfa08b7770ef6a9e354864b76f9d1a219cdadb7791a95acb4f",
       "shell": true
     },
     {
@@ -177,21 +177,27 @@
       "shell": true
     },
     {
+      "path": "engine/pivot-skin.js",
+      "bytes": 2012,
+      "sha256": "18596795598be071bf5d2450149a5da59784613530af875d6e1cdc5da49fd484",
+      "shell": true
+    },
+    {
       "path": "engine/rig.js",
-      "bytes": 6942,
-      "sha256": "bb3843aafc90dd68e7d0ac3f6b5bb568b642c352ed9ae84a3e3fb3271fe1f43d",
+      "bytes": 7299,
+      "sha256": "d4434fa40ad85164246cd16dcc5a581a1e956928c60cd7039f6c922b5f1737c6",
       "shell": true
     },
     {
       "path": "engine/shaders.js",
-      "bytes": 5351,
-      "sha256": "42098d859100751175520a159be93197a20bfa5433919c72ab43002371b370c5",
+      "bytes": 5800,
+      "sha256": "be25d6eda48fbe8780a628de69174ec5a0564e1d05574d9fa5a4bb3627aa5fea",
       "shell": true
     },
     {
       "path": "engine/software.js",
-      "bytes": 8952,
-      "sha256": "03a37046408fba2750af80f1b1ba2a6ffe84082f38827b6c7c8922164ba68e6a",
+      "bytes": 8796,
+      "sha256": "2e968a594ff714440a7c5bfece9921aa7af655a6686168609f9554dc3f1e0dda",
       "shell": true
     },
     {
@@ -202,14 +208,26 @@
     },
     {
       "path": "index.html",
-      "bytes": 6449,
-      "sha256": "5214f9723f4f740edf6d3993cb35033fbd48fedd96ef6edb7af377ad5eadfc14",
+      "bytes": 6506,
+      "sha256": "cc99f28d377facae532a8332bb51d0236f1a7fa96cdf6fac307f4a164594a703",
       "shell": true
     },
     {
       "path": "manifest.webmanifest",
       "bytes": 300,
       "sha256": "0385fd5bcfcae2c8209ca823368c0fa3f20b2ad5ca95bfbf8c20bdbf2f97746e",
+      "shell": true
+    },
+    {
+      "path": "member-orders.html",
+      "bytes": 16723,
+      "sha256": "8dafca9a4f0603216e2a29d8b700bb992f135cbabd68e0436bf1d8bd0ecb71e3",
+      "shell": true
+    },
+    {
+      "path": "member.html",
+      "bytes": 591,
+      "sha256": "0f713945bd6d60683dce08cc92d39b2d6549f435f3b3605cf39da96e7b82762a",
       "shell": true
     },
     {
@@ -641,7 +659,7 @@
     {
       "path": "ui/app.js",
       "bytes": 34546,
-      "sha256": "863e7db9378b0dec9c8ef0ce9c1d7b5c219ce034db9384397955a98c56ccd690",
+      "sha256": "d6eabfaccb2411c71edb3e6b3e5cd5340d637c9625da11f0ecc6bd560acfaa62",
       "shell": true
     },
     {
@@ -684,6 +702,18 @@
       "path": "ui/main.css",
       "bytes": 21088,
       "sha256": "651afe96feff954afdfd3a0d804908d8e8bc778a1265f16907db72486050c5c7",
+      "shell": true
+    },
+    {
+      "path": "ui/membership.css",
+      "bytes": 1116,
+      "sha256": "7693582342245535b0611cbde106d35df06cdc10b0e5ef6ecde82feed422edc7",
+      "shell": true
+    },
+    {
+      "path": "ui/membership.js",
+      "bytes": 6679,
+      "sha256": "97e3340fa26fb49578dd9a9f264e2d18aa1aa0bd568ae5940e2fd3b2fc81ae34",
       "shell": true
     },
     {
