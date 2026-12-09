@@ -1,5 +1,5 @@
 import {AtlasViewer} from '../engine/viewer.js';
-import {structureDetail,open as openAccount} from './membership.js';
+import {canReadPinyin,structureDetail,open as openAccount} from './membership.js';
 import {atlas,byId,systems,termForMesh,detailedTopics,sources} from '../data/curriculum.js';
 import {mountClinical,mountTCM,mountTutor,mountNotes,renderVocabulary,speakChinese} from '../study/panels.js';
 import {createAcademy} from '../academy/academy.js';
@@ -71,7 +71,7 @@ function chooseMesh(id,focus=false){
 const labelsForDetail={action:'หน้าที่',origin:'จุดเกาะต้น',insertion:'จุดเกาะปลาย',innervation:'เส้นประสาท',blood:'หลอดเลือด',clinical:'ความสำคัญทางคลินิก',relations:'โครงสร้างข้างเคียง'};
 const regions={head:'ศีรษะ',neck:'คอ',thorax:'ทรวงอก',abdomen:'ช่องท้อง',pelvis:'เชิงกราน',arm:'แขน',leg:'ขา',hand:'มือ',foot:'เท้า',whole:'ทั่วร่างกาย'};
 let detailTimer;
-window.addEventListener('atlas-account-changed',()=>{if(mode==='atlas'&&document.querySelector('.paid-facts'))inspector()});
+window.addEventListener('atlas-account-changed',()=>{if(mode==='atlas'&&document.querySelector('.paid-facts,.paid-reading'))inspector()});
 function inspector(){
  clearTimeout(detailTimer);clean?.();clean=null;
  $('inspectTitle').textContent='รู้จักส่วนนี้';const h=$('insBody'),r=record;
@@ -80,15 +80,25 @@ function inspector(){
  const system=systems.find(s=>s[0]===r.system);
  const region=regions[picked?.region]||'';
  h.innerHTML=`<article class="spec-content"><span class="type-chip">${esc(system?.[3]||r.system)}</span>
- <div class="term-zh" lang="zh-Hans">${esc(r.zh)}</div><div class="term-py">${esc(r.py)}</div><h3 lang="en">${esc(r.en)}</h3><div class="term-th">${esc(r.th||'')}</div>
+ <div class="term-zh" lang="zh-Hans">${esc(r.zh)}</div>${r.py?'<button class="softbtn" id="readPinyin">ดูพินอิน · Pro</button>':''}<h3 lang="en">${esc(r.en)}</h3><div class="term-th">${esc(r.th||'')}</div>
  ${!hasNotes&&r.desc?'<p class="hint">'+esc(r.desc)+'</p>':''}
  ${region?'<p class="hint">บริเวณ'+esc(region)+'</p>':''}
  <div class="ctaRow">${picked?'<button class="cta" id="isolate">'+(isolated?'แสดงร่างกาย':'แยกชิ้นส่วน')+'</button>':''}<button class="softbtn" id="saveTerm">${academy.isSaved(r.id)?'บันทึกแล้ว':'เก็บศัพท์'}</button></div>
  ${hasNotes?'<section class="atlas-lock"><b>เรียนกล้ามเนื้อมัดนี้ให้ลึกขึ้น</b><p>หน้าที่ จุดเกาะ เส้นประสาท และความสำคัญทางคลินิก</p><button class="cta" id="openDetail">ดูรายละเอียด · Pro / Premium</button></section>':''}
- <details class="spec-detail"><summary>คำศัพท์และการออกเสียง</summary><div id="vocabSeg"></div></details></article>`;
+ <div id="vocabSeg"></div></article>`;
  if($('isolate'))$('isolate').onclick=()=>{isolated=!isolated;viewer.isolate(isolated?picked.id:false);if(isolated)viewer.focus(picked.id);else viewer.reset();inspector()};
  $('saveTerm').onclick=()=>{academy.toggleSaved(r.id);inspector()};
- if(r.zh)clean=renderVocabulary($('vocabSeg'),r);
+ const reading=$('readPinyin');
+ if(reading)reading.onclick=async()=>{
+  reading.disabled=true;
+  try{
+   const allowed=await canReadPinyin();
+   if(!reading.isConnected)return;
+   if(!allowed){await openAccount();return}
+   reading.outerHTML='<div class="term-py paid-reading">'+esc(r.py)+'</div>';
+   clean=renderVocabulary($('vocabSeg'),r);
+  }catch{toast('ตรวจสิทธิ์ไม่ได้ กรุณาลองอีกครั้ง')}finally{reading.disabled=false}
+ };
  const button=$('openDetail');if(!button)return;
  button.onclick=async()=>{
   button.disabled=true;

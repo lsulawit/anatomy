@@ -11,7 +11,20 @@ async function api(route,body){
  const r=await fetch('/api/member?route='+encodeURIComponent(route),{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,cache:'no-store'});
  const d=await r.json();if(!r.ok)throw Object.assign(Error(d.error||'โหลดไม่สำเร็จ'),{status:r.status});return d;
 }
-const card=(tier,title,desc)=>'<section class="ac-card"><strong>'+title+'</strong><p>'+desc+'</p>'+(tier==='free'?'<small>เข้าเรียนได้ทันที</small>':'<button data-act="buy" data-id="'+tier+'" '+(state.options[tier+'_'+period]?'':'disabled')+'>'+(state.options[tier+'_'+period]?'ดูราคาและสมัคร':'ยังไม่เปิดรับชำระ')+'</button>')+'</section>';
+const benefits={
+ free:['หมุนและซูมโมเดล 3D','ชื่อจีน ไทย และอังกฤษ'],
+ pro:['พินอินและเสียงอ่านบนบัตรโมเดล','จุดเกาะ เส้นประสาท และหน้าที่','บทฝึกไหล่ ศอก และทรวงอก'],
+ premium:['สิทธิ์ทั้งหมดของ Pro','เพิ่มบทเชิงกราน เข่า และตา','ฝึกครบทั้ง 6 บท']
+};
+function card(tier,title,desc){
+ const available=state.options[tier+'_'+period];
+ const action=tier==='free'?'<small>ฟรีตลอด</small>':available?'<button data-act="buy" data-id="'+tier+'">ดูราคา'+(period==='month'?'รายเดือน':'รายปี')+'และสมัคร</button>':'<small>ยังไม่เปิดขาย'+(period==='month'?'รายเดือน':'รายปี')+'</small>';
+ return '<section class="ac-card plan-'+tier+'"><strong>'+title.toUpperCase()+'</strong><p>'+desc+'</p><ul>'+benefits[tier].map(t=>'<li>'+t+'</li>').join('')+'</ul>'+action+'</section>';
+}
+export async function canReadPinyin(){
+ await ensureAuth();
+ return !!auth?.currentUser && ['pro','premium'].includes((await api('plans')).tier);
+}
 const close='<button class="ac-close" data-act="close" aria-label="ปิด">×</button>';
 function draw(){
  const logged=!!state.email,trial=state.trialUntil>Date.now();
@@ -19,7 +32,7 @@ function draw(){
  (logged?'<p>'+escape(state.email)+' · '+escape(state.tier.toUpperCase())+'</p>'+(trial?'<p>ทดลอง Premium ถึง '+new Date(state.trialUntil).toLocaleString('th-TH')+'</p>':'')+'<button data-act="logout">ออกจากระบบ</button>':
  '<div class="ac-row"><button aria-pressed="'+(mode==='login')+'" data-act="login">เข้าสู่ระบบ</button><button aria-pressed="'+(mode==='register')+'" data-act="register">สมัครสมาชิก</button></div><p>บัญชีใหม่ทดลอง Premium 3 วัน โดยไม่ต้องใส่บัตร</p><button class="ac-primary" data-act="google" '+(tools?'':'disabled')+'>'+(mode==='login'?'เข้าสู่ระบบ':'สมัครสมาชิก')+'ด้วย Google</button>'+(setupError?'<small>'+escape(setupError)+'</small>':''))+
  '<h3>เลือกแพ็กเกจ</h3><div class="ac-row"><button data-act="month" aria-pressed="'+(period==='month')+'">รายเดือน</button><button data-act="year" aria-pressed="'+(period==='year')+'">รายปี</button></div><div class="ac-cards">'+
- card('free','Free','หมุนโมเดลและดูชื่อโครงสร้าง')+card('pro','Pro','ดูรายละเอียดกล้ามเนื้อและเรียน 3 บท')+card('premium','Premium','ดูรายละเอียดกล้ามเนื้อและเรียนครบ 6 บท')+'</div>'+
+ card('free','Free','สำหรับเริ่มสำรวจ')+card('pro','Pro','สำหรับเรียนศัพท์แพทย์จีน')+card('premium','Premium','สำหรับทบทวนหลายระบบ')+'</div>'+
  (state.manage?'<button data-act="portal">จัดการแพ็กเกจและการต่ออายุ</button>':'')+
  '<p><small>ครบ 3 วันกลับเป็น Free อัตโนมัติ หากซื้อก่อนครบกำหนด แพ็กเกจที่ซื้อเริ่มทันที</small></p><h3>บทฝึกสมาชิก</h3><div class="ac-lessons">'+state.lessons.map(l=>'<button data-act="lesson" data-id="'+l.id+'">'+escape(l.title)+' <small>'+((state.tier==='premium'||state.tier===l.tier)?'เปิดเรียน':'🔒 '+l.tier.toUpperCase())+'</small></button>').join('')+'</div><p role="status"></p>';
 }
