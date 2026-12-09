@@ -1,5 +1,5 @@
 import {AtlasViewer} from '../engine/viewer.js';
-import {canReadPinyin,structureDetail,open as openAccount} from './membership.js';
+import {syncFavorite,clinicalRecords,canReadPinyin,structureDetail,open as openAccount} from './membership.js';
 import {atlas,byId,systems,termForMesh,detailedTopics,sources} from '../data/curriculum.js';
 import {mountClinical,mountTCM,mountTutor,mountNotes,renderVocabulary,speakChinese} from '../study/panels.js';
 import {createAcademy} from '../academy/academy.js';
@@ -71,7 +71,7 @@ function chooseMesh(id,focus=false){
 const labelsForDetail={action:'หน้าที่',origin:'จุดเกาะต้น',insertion:'จุดเกาะปลาย',innervation:'เส้นประสาท',blood:'หลอดเลือด',clinical:'ความสำคัญทางคลินิก',relations:'โครงสร้างข้างเคียง'};
 const regions={head:'ศีรษะ',neck:'คอ',thorax:'ทรวงอก',abdomen:'ช่องท้อง',pelvis:'เชิงกราน',arm:'แขน',leg:'ขา',hand:'มือ',foot:'เท้า',whole:'ทั่วร่างกาย'};
 let detailTimer;
-window.addEventListener('atlas-account-changed',()=>{if(mode==='atlas'&&document.querySelector('.paid-facts,.paid-reading'))inspector()});
+window.addEventListener('atlas-account-changed',()=>{if(mode==='clinical')mountModule();if(mode==='atlas'&&document.querySelector('.paid-facts,.paid-reading'))inspector()});
 function inspector(){
  clearTimeout(detailTimer);clean?.();clean=null;
  $('inspectTitle').textContent='รู้จักส่วนนี้';const h=$('insBody'),r=record;
@@ -87,7 +87,12 @@ function inspector(){
  ${hasNotes?'<section class="atlas-lock"><b>เรียนกล้ามเนื้อมัดนี้ให้ลึกขึ้น</b><p>หน้าที่ จุดเกาะ เส้นประสาท และความสำคัญทางคลินิก</p><button class="cta" id="openDetail">ดูรายละเอียด · Pro / Premium</button></section>':''}
  <div id="vocabSeg"></div></article>`;
  if($('isolate'))$('isolate').onclick=()=>{isolated=!isolated;viewer.isolate(isolated?picked.id:false);if(isolated)viewer.focus(picked.id);else viewer.reset();inspector()};
- $('saveTerm').onclick=()=>{academy.toggleSaved(r.id);inspector()};
+ $('saveTerm').onclick=async e=>{
+  const button=e.currentTarget;button.disabled=true;
+  const saved=academy.toggleSaved(r.id);
+  try{await syncFavorite(r.id,saved)}catch{toast('บันทึกในเครื่องแล้ว แต่ซิงก์บัญชีไม่สำเร็จ')}
+  if(button.isConnected)inspector();
+ };
  const reading=$('readPinyin');
  if(reading)reading.onclick=async()=>{
   reading.disabled=true;
@@ -132,7 +137,27 @@ async function focusTopic(id){
 }
 const studyAPI={focusTopic,currentEntry:()=>record,noteOverlay:$('noteOverlay'),getContext:()=>({id:picked?.id||record?.id||'',label:record?.en||'',view:viewer?.view||$('viewSelect').value,camera:viewer?{yaw:viewer.yaw,pitch:viewer.pitch,distance:viewer.distance,target:[...viewer.target]}:null,sex:kind}),restoreContext:async c=>{if(c.sex&&c.sex!==kind)await loadBody(c.sex,c.id);if(c.id&&pFor(c.id))chooseMesh(pFor(c.id).id,false);if(c.view)setView(c.view);if(viewer&&c.camera){Object.assign(viewer,{...c.camera,target:[...c.camera.target],view:c.view,autoFit:false,flight:null});viewer.invalidate()}},lockView:on=>{$('bodyView').style.pointerEvents=on?'none':''},toast,
  openMarker(m){if(!ready)return false;viewer.setMotion('rest');viewer.isolate(false);viewer.reset();setView(m.view==='lateral'?'left':m.view||'anterior');marker={...m,label:m.label+(m.kind==='clinical'?(m.state==='normal'?' · ปกติ':' · บริเวณพยาธิสภาพ'):'')};lastSig='';drawOverlay(frame);return true},clearMarker(){marker=null;lastSig='';drawOverlay(frame)}};
-function mountModule(){clean?.();clean=null;const fn={clinical:mountClinical,tcm:mountTCM,tutor:mountTutor,notes:mountNotes}[mode];if(!fn)return;$('inspectTitle').textContent=pages[mode][1];$('insBody').replaceChildren();clean=fn($('insBody'),studyAPI)}
+let panelVersion=0;
+async function mountModule(){
+ const version=++panelVersion;
+ clean?.();clean=null;
+ const fn={clinical:mountClinical,tcm:mountTCM,tutor:mountTutor,notes:mountNotes}[mode];
+ if(!fn)return;
+ const host=$('insBody');host.replaceChildren();$('inspectTitle').textContent=pages[mode][1];
+ if(mode!=='clinical'){clean=fn(host,studyAPI);return}
+ host.textContent='กำลังเปิดกรณีศึกษา…';
+ try{
+  const {cases}=await clinicalRecords();
+  if(version===panelVersion&&mode==='clinical')clean=mountClinical(host,studyAPI,cases);
+ }catch(error){
+  if(version!==panelVersion||mode!=='clinical')return;
+  const locked=[401,403].includes(error.status);
+  const action=document.createElement('button');action.className='softbtn';
+  action.textContent=locked?'🔒 ดูแพ็กเกจ Premium':'ลองอีกครั้ง';
+  action.onclick=locked?()=>openAccount():mountModule;
+  host.replaceChildren(locked?'เปรียบเทียบกายวิภาคปกติกับตำแหน่งพยาธิสภาพ ': 'โหลดกรณีศึกษาไม่สำเร็จ ',action);
+ }
+}
 function go(next,academyMode){
  if(!pages[next]||!academy)return;const prior=mode;
  if(pickGame){const g=pickGame;endPick();g.onCancel()}
@@ -176,3 +201,5 @@ async function init(){
 $('moreMenu').addEventListener('click',e=>{if(e.target.closest('button'))$('moreMenu').open=false});
 document.addEventListener('click',e=>{if(!e.target.closest('#moreMenu'))$('moreMenu').open=false});
 init();
+
+window.addEventListener('atlas-open-saved',e=>focusTopic(e.detail));

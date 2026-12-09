@@ -1,4 +1,5 @@
-import {plans} from '../members/server/plans.mjs';
+import {database} from '../members/server/d1.mjs';
+import {plans,lookupCreated} from '../members/server/plans.mjs';
 import worker from '../members/dist/server/index.js';
 const deny=(message,status)=>{throw Object.assign(new Error(message),{status})};
 // Firebase manages the Google popup, token refresh and sign-out. Verify its short-lived
@@ -18,18 +19,6 @@ async function googleIdentity(token,project){
  return {id:'firebase/'+project+'/'+claims.sub,email:claims.email};
 }
 
-function database(config, env){
- return {prepare:sql=>({bind:(...params)=>{
-  async function run(){
-   const url='https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(env.CF_ACCOUNT_ID)+'/d1/database/'+encodeURIComponent(env.D1_DATABASE_ID)+'/query';
-   const resp=await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+env.D1_API_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({sql,params})});
-   const data=await resp.json();
-   if(!resp.ok||!data.success||!data.result?.[0]?.success)throw Error('Database request failed');
-   return data.result[0];
-  }
-  return {run,all:run,first:async()=>sql==='SELECT project,api_key FROM google_config WHERE id=1'?{project:config.projectId,api_key:config.apiKey}:(await run()).results[0]||null};
- }})};
-}
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store');
  try{
@@ -37,26 +26,29 @@ export default async function handler(req,res){
  const projectId=env.FIREBASE_PROJECT_ID?.trim(),apiKey=env.FIREBASE_API_KEY?.trim();
  const config=projectId&&apiKey?{projectId,apiKey,authDomain:projectId+'.firebaseapp.com'}:null;
  if(route==='google/config')return res.status(200).json(config);
- if(typeof route!=='string'||!['plans','plan-structure','plan-lesson','plan-checkout','plan-portal','home','register','order','cancel','check','admin/shop','admin/resolve','lesson'].includes(route.split('?')[0]))return res.status(404).json({error:'ไม่พบรายการ'});
+ if(typeof route!=='string'||(route.includes('?')&&!/^lesson\?lesson=[a-z0-9_-]+$/.test(route))||!['plans','plan-structure','plan-lesson','plan-checkout','plan-admin','plan-favorite','plan-clinical','plan-portal','home','register','order','cancel','check','admin/shop','admin/resolve','lesson'].includes(route.split('?')[0]))return res.status(404).json({error:'ไม่พบรายการ'});
+ if(route==='plans'&&req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
  const origin='https://'+req.headers.host;
  if(req.method==='POST'&&req.headers.origin!==origin)return res.status(403).json({error:'คำขอไม่ถูกต้อง'});
  const token=req.headers.authorization;
  const user=token?await googleIdentity(token.startsWith('Bearer ')?token.slice(7):'',projectId):null;
  const dbReady=env.CF_ACCOUNT_ID&&env.D1_DATABASE_ID&&env.D1_API_TOKEN;
- if(['plans','plan-structure','plan-lesson','plan-checkout','plan-portal'].includes(route)){
+ if(['plans','plan-structure','plan-lesson','plan-checkout','plan-admin','plan-favorite','plan-clinical','plan-portal'].includes(route)){
   if(route!=='plans' && req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
   return res.status(200).json(await plans({env,user,token,route,method:req.method,origin,body:req.body,db:dbReady?database(config,env):null}));
  }
  if(!config||!dbReady){
-  if(route!=='home'||req.method!=='GET')return res.status(503).json({error:'ร้านกำลังเชื่อมระบบ Pro'});
+  if(user||route!=='home'||req.method!=='GET')return res.status(503).json({error:'ร้านกำลังเชื่อมระบบ Pro'});
   return res.status(200).json({authenticated:!!user,viaGoogle:!!user,googleEmail:user?.email,member:user?{email:user.email,pro:false}:null,atlasURL:'/',admin:false,orders:[],completed:[],chapters:[],offer:null});
  }
+ if(user){const {accountRecord}=await import('../members/server/accounts.mjs');await accountRecord(database(config,env),user,()=>lookupCreated(env,user,token));}
+ if(route==='order'&&env.MANUAL_PAYMENTS_APPROVED!=='true')deny('ร้านยังไม่เปิดรับชำระเงินจริง',409);
  const headers=new Headers();
  if(user){headers.set('Authorization',token);headers.set('oai-authenticated-user-id',user.id);headers.set('oai-authenticated-user-email',user.email)}
  for(const k of ['origin','content-type'])if(req.headers[k])headers.set(k,req.headers[k]);
  const body=req.method==='POST'?(typeof req.body==='string'?req.body:JSON.stringify(req.body)):undefined;
  const upstream=await worker.fetch(new Request(origin+'/api/'+route,{method:req.method,headers,body}),{DB:database(config,env),STORE_OWNER_EMAIL:env.STORE_OWNER_EMAIL});
  return res.status(upstream.status).json(await upstream.json());
- }catch(e){return res.status(e.status||503).json({error:e.status?e.message:'เชื่อมระบบสมาชิกไม่สำเร็จ'})}
+ }catch(e){console.error('member_request_failed',{route:String(req.query.route||'').replace(/[^a-z/-]/g,'').slice(0,32),status:e.status||503});return res.status(e.status||503).json({error:e.status?e.message:'เชื่อมระบบสมาชิกไม่สำเร็จ'})}
 }
 
