@@ -26,14 +26,24 @@ export async function canReadPinyin(){
  return !!auth?.currentUser && ['pro','premium'].includes((await api('plans')).tier);
 }
 const close='<button class="ac-close" data-act="close" aria-label="ปิด">×</button>';
+const comparisonGroups=[
+ ['สำรวจและทบทวน',[['หมุน ซูม และเลือกชิ้นส่วน',0],['ชื่อจีน ไทย และอังกฤษ',0],['ค้นหาและเก็บคำศัพท์',0],['พินอินบนบัตรโมเดล',1],['เสียงอ่านบนบัตรโมเดล',1]]],
+ ['รายละเอียดกล้ามเนื้อที่มีบทเรียน',[['หน้าที่และการเคลื่อนไหว',1],['จุดเกาะต้นและจุดเกาะปลาย',1],['เส้นประสาทที่มาเลี้ยง',1],['เลือดที่มาเลี้ยง',1],['ความสำคัญทางคลินิก',1],['ความสัมพันธ์กับชิ้นส่วนข้างเคียง',1]]],
+ ['บทฝึกตามบริเวณ',[['ข้อไหล่',1],['ข้อศอก',1],['ทรวงอก',1],['เชิงกราน',2],['ข้อเข่า',2],['ดวงตา',2]]]
+];
+function comparison(){
+ const groups=comparisonGroups.map(([group,rows])=>'<tbody><tr><th colspan="4">'+group+'</th></tr>'+rows.map(([name,minimum])=>'<tr><th scope="row">'+name+'</th>'+[0,1,2].map(level=>level>=minimum?'<td aria-label="รวมในแพ็กเกจ">✓</td>':'<td aria-label="ไม่มีสิทธิ์">—</td>').join('')+'</tr>').join('')+'</tbody>').join('');
+ return '<details class="comparison"><summary>เปรียบเทียบสิทธิ์ทั้ง 17 รายการ</summary><table><thead><tr><th>สิทธิ์การเรียน</th><th>Free</th><th>Pro</th><th>Premium</th></tr></thead>'+groups+'</table></details>';
+}
 function draw(){
  const logged=!!state.email,trial=state.trialUntil>Date.now();
- dialog.innerHTML=close+'<h2>'+(logged?'บัญชีของฉัน':mode==='login'?'เข้าสู่ระบบ':'สร้างบัญชี')+'</h2>'+
+ const account='<h2>'+(logged?'บัญชีของฉัน':mode==='login'?'เข้าสู่ระบบ':'สร้างบัญชี')+'</h2>'+
  (logged?'<p>'+escape(state.email)+' · '+escape(state.tier.toUpperCase())+'</p>'+(trial?'<p>ทดลอง Premium ถึง '+new Date(state.trialUntil).toLocaleString('th-TH')+'</p>':'')+'<button data-act="logout">ออกจากระบบ</button>':
- '<div class="ac-row"><button aria-pressed="'+(mode==='login')+'" data-act="login">เข้าสู่ระบบ</button><button aria-pressed="'+(mode==='register')+'" data-act="register">สมัครสมาชิก</button></div><p>บัญชีใหม่ทดลอง Premium 3 วัน โดยไม่ต้องใส่บัตร</p><button class="ac-primary" data-act="google" '+(tools?'':'disabled')+'>'+(mode==='login'?'เข้าสู่ระบบ':'สมัครสมาชิก')+'ด้วย Google</button>'+(setupError?'<small>'+escape(setupError)+'</small>':''))+
- '<h3>เลือกแพ็กเกจ</h3><div class="ac-row"><button data-act="month" aria-pressed="'+(period==='month')+'">รายเดือน</button><button data-act="year" aria-pressed="'+(period==='year')+'">รายปี</button></div><div class="ac-cards">'+
+ '<div class="ac-row"><button aria-pressed="'+(mode==='login')+'" data-act="login">เข้าสู่ระบบ</button><button aria-pressed="'+(mode==='register')+'" data-act="register">สมัครสมาชิก</button></div><p>บัญชีใหม่ทดลอง Premium 3 วัน โดยไม่ต้องใส่บัตร</p><button class="ac-primary" data-act="google" '+(tools?'':'disabled')+'>'+(mode==='login'?'เข้าสู่ระบบ':'สมัครสมาชิก')+'ด้วย Google</button>'+(setupError?'<small>'+escape(setupError)+'</small>':''));
+ dialog.innerHTML=close+
+ '<h2>เลือกแพ็กเกจการเรียน</h2><p>บัญชีใหม่ทดลอง Premium ฟรี 3 วัน</p><div class="ac-row"><button data-act="month" aria-pressed="'+(period==='month')+'">รายเดือน</button><button data-act="year" aria-pressed="'+(period==='year')+'">รายปี</button></div><div class="ac-cards">'+
  card('free','Free','สำหรับเริ่มสำรวจ')+card('pro','Pro','สำหรับเรียนศัพท์แพทย์จีน')+card('premium','Premium','สำหรับทบทวนหลายระบบ')+'</div>'+
- (state.manage?'<button data-act="portal">จัดการแพ็กเกจและการต่ออายุ</button>':'')+
+ comparison()+account+(state.manage?'<button data-act="portal">จัดการแพ็กเกจและการต่ออายุ</button>':'')+
  '<p><small>ครบ 3 วันกลับเป็น Free อัตโนมัติ หากซื้อก่อนครบกำหนด แพ็กเกจที่ซื้อเริ่มทันที</small></p><h3>บทฝึกสมาชิก</h3><div class="ac-lessons">'+state.lessons.map(l=>'<button data-act="lesson" data-id="'+l.id+'">'+escape(l.title)+' <small>'+((state.tier==='premium'||state.tier===l.tier)?'เปิดเรียน':'🔒 '+l.tier.toUpperCase())+'</small></button>').join('')+'</div><p role="status"></p>';
 }
 let initializing;
@@ -76,5 +86,5 @@ dialog.addEventListener('click',async e=>{
  else if(act==='back')draw();
  }catch(x){const el=dialog.querySelector('[role=status]');if(el)el.textContent=x.message}finally{busy=false;b.disabled=false}
 });
-document.querySelectorAll('a.member-link:not(.pricing-link),[data-membership]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+document.querySelectorAll('a.member-link,[data-membership]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
 if(document.body.dataset.account==='open')open();
