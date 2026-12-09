@@ -1,6 +1,6 @@
 {
-  "version": "77b963e22f1efa95665f103b",
-  "bytes": 102373687,
+  "version": "bdb0cf1e0255cf9abcf155f0",
+  "bytes": 102374496,
   "files": [
     {
       "path": "academy/ACADEMY.md",
@@ -214,8 +214,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 6521,
-      "sha256": "0dcc21e273a834b497deac454bb25dcb7af815d09e9924b3c4dc48820b828372",
+      "bytes": 6633,
+      "sha256": "7621d5e0211cfba63d4940c9dae62a6b41edddf8de8112aa9ceeb6c4c8e75f5a",
       "shell": true
     },
     {
@@ -724,14 +724,14 @@
     },
     {
       "path": "ui/membership.js",
-      "bytes": 10121,
-      "sha256": "ce99e371b8c237aa3cd529fa89269bc92ebca445d6ca77034533d3cd7a751fdd",
+      "bytes": 10628,
+      "sha256": "ac73d556fdcacb2941ecf31182a9fd9bdc1b6e5eb4907272468ec75371476008",
       "shell": true
     },
     {
       "path": "ui/studio.css",
-      "bytes": 6186,
-      "sha256": "749cf4a6acc1028a0075aa80e34893f7bf2432ba82404b80f3087dc75fe2790f",
+      "bytes": 6376,
+      "sha256": "9d4f4ce5e0dbb7d0f6184f39a5b8d32c387f6c5b53bdbabe95d8e3dc92a0c433",
       "shell": true
     }
   ]
