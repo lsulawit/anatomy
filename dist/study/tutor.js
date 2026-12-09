@@ -1,4 +1,4 @@
-import {acupoints,atlas,byId,clinicalCases,meridians,muscleDetails,sources,systems,tcmPractices} from '../data/curriculum.js';
+import {acupoints,atlas,byId,clinicalCases,meridians,detailedTopics,sources,systems,tcmPractices} from '../data/curriculum.js';
 import {button,compact,el,entryTitle,frame,icon,normalize,paragraph,sourceLink} from './common.js';
 
 const muscleFields=[
@@ -75,17 +75,13 @@ function paragraphRows(entry,query) {
   if(kind==='point') return {rows:[['ตำแหน่งตามมาตรฐาน',item.location],['กายวิภาคบริเวณใกล้เคียง',item.related]],source};
   if(kind==='meridian') return {rows:[['แนวทางเดินตามทฤษฎีแพทย์จีน',item.route]],source};
   if(kind==='practice') return {rows:[['ความหมายในแพทย์แผนจีน',item.desc]],source};
-  const detail=muscleDetails[item.id];
+
   const requested=muscleFields.filter(([, ,pattern])=>pattern.test(query));
   const basic=[['ลักษณะและหน้าที่',item.desc]];
   const system=systems.find(s=>s[0]===item.system);
   if(system) basic.push(['ระบบร่างกาย',`${system[1]} · ${system[2]} · ${system[3]}`]);
-  if(detail) {
-    const fields=requested.length?requested:muscleFields.filter(([id])=>['origin','insertion','action','innervation'].includes(id));
-    const rows=fields.filter(([id])=>detail[id]).map(([id,title])=>[title,detail[id]]);
-    if(rows.length) return {rows:requested.length?rows:[basic[0],...rows],source:detail.source?sources[detail.source]?.url||detail.source:source};
-  }
-  if(requested.length && requested.some(([id])=>id!=='action')) basic.unshift(['ข้อมูลในบทนี้','ยังไม่มีรายละเอียดเฉพาะหัวข้อที่ถาม']);
+
+  if(requested.length && requested.some(([id])=>id!=='action')) basic.unshift(['ข้อมูลในบทนี้',detailedTopics.has(item.id)?'เปิดบัตรโครงสร้างเพื่อดูรายละเอียดสำหรับสมาชิก':'ยังไม่มีรายละเอียดเฉพาะหัวข้อที่ถาม']);
   return {rows:basic,source};
 }
 

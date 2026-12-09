@@ -1,5 +1,5 @@
 // Generated release identifier. Edit scripts/sw-template.js and rebuild with npm run prepare:offline.
-const RELEASE = '2ddaba75cbc2738f08ddbed2';
+const RELEASE = 'c94c8449e89218da72aa576b';
 const inWorker = typeof ServiceWorkerGlobalScope !== 'undefined' && globalThis instanceof ServiceWorkerGlobalScope;
 
 // Also imported by the settings panel. Every URL stays within the Pages project subdirectory.

@@ -41,3 +41,5 @@ body{background:linear-gradient(140deg,#fffaf4,#f1f0ff 58%,#e3f5ee);color:#29364
 .header-end .member-link{background:#e1f2ed;border:1px solid #a1c9bd;color:#254f4b;min-height:40px;border-radius:13px;font-weight:650}
 .header-end .member-link b{color:#744818}
 @media(max-width:520px){.topbar .headinner{display:grid;grid-template-columns:1fr auto;column-gap:6px}.headinner .header-end{margin:0}.header-end .levelbutton{display:none}.headinner .member-link{font-size:14px}}
+.atlas-lock{margin:18px 0;padding:16px;border:1px solid #56716f;border-radius:16px;background:#1a303a}
+.atlas-lock p{color:#c4d2d7;line-height:1.55}.atlas-lock button{min-height:44px}

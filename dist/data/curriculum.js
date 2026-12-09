@@ -4,7 +4,7 @@ export {systems,meshRecordId};
 export {sources} from './sources.js';
 export {meridians,acupoints,tcmPractices} from './tcm.js';
 export {clinicalCases} from './clinical.js';
-export {muscleDetails} from './muscles.js';
+export {detailedTopics} from './muscles.js';
 export {segmentsFor} from './lexicon.js';
 
 const corrections = {

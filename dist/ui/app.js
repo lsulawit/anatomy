@@ -1,6 +1,6 @@
 import {AtlasViewer} from '../engine/viewer.js';
-import {motionLibrary,roleColors} from '../engine/motions.js';
-import {atlas,byId,systems,termForMesh,muscleDetails,sources} from '../data/curriculum.js';
+import {structureDetail,open as openAccount} from './membership.js';
+import {atlas,byId,systems,termForMesh,detailedTopics,sources} from '../data/curriculum.js';
 import {mountClinical,mountTCM,mountTutor,mountNotes,renderVocabulary,speakChinese} from '../study/panels.js';
 import {createAcademy} from '../academy/academy.js';
 import {icon,iconsIn} from './icons.js';
@@ -9,17 +9,17 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;
 const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const includes=(r,q)=>[r.zh,r.en,r.py,r.th,r.label,r.id].some(v=>norm(v).includes(q));
 const btn=(id,ic,title)=>`<button id="${id}" class="tool" title="${title}" aria-label="${title}">${icon(ic,18)}</button>`;
-const labels={coach:'โค้ชลัคกี้ · ชุดกีฬา',ecorche:'กล้ามเนื้อและกระดูก',male:'อวัยวะภายใน · ชาย',female:'อวัยวะภายใน · หญิง'};
-const pages={atlas:['ANATOMICAL ATLAS','สำรวจร่างกาย','หมุนดูรอบตัว แล้วแตะสิ่งที่อยากรู้'],motion:['MOVEMENT STUDIES','ลองขยับ','เลือกท่า แล้วเลื่อนแถบเพื่อดูทีละจังหวะ'],clinical:['CLINICAL ANATOMY','Clinical Atlas','เปรียบเทียบโครงสร้างปกติกับตำแหน่งที่เกี่ยวข้องกับพยาธิสภาพ'],tcm:['TRADITIONAL CHINESE MEDICINE','Meridian Studio','ศึกษาเส้นลมปราณและตำแหน่งจุดอ้างอิงตามทฤษฎีแพทย์จีน'],academy:['LEARNING LAB','เกมฝึกจำ','ฝึกคำศัพท์ ระบุตำแหน่ง และทบทวนคำที่ถึงกำหนด'],tutor:['KNOWLEDGE BASE','Atlas Tutor','ค้นคำอธิบายจากฐานความรู้ภายในเว็บไซต์'],notes:['STUDY JOURNAL','Anatomy Notes','จดและวาดบนมุมมองที่กำลังศึกษา']};
+const labels={ecorche:'กล้ามเนื้อและกระดูก',male:'อวัยวะภายใน · ชาย',female:'อวัยวะภายใน · หญิง'};
+const pages={atlas:['ANATOMICAL ATLAS','สำรวจร่างกาย','หมุนดูรอบตัว แล้วแตะสิ่งที่อยากรู้'],clinical:['CLINICAL ANATOMY','Clinical Atlas','เปรียบเทียบโครงสร้างปกติกับตำแหน่งที่เกี่ยวข้องกับพยาธิสภาพ'],tcm:['TRADITIONAL CHINESE MEDICINE','Meridian Studio','ศึกษาเส้นลมปราณและตำแหน่งจุดอ้างอิงตามทฤษฎีแพทย์จีน'],academy:['LEARNING LAB','เกมฝึกจำ','ฝึกคำศัพท์ ระบุตำแหน่ง และทบทวนคำที่ถึงกำหนด'],tutor:['KNOWLEDGE BASE','Atlas Tutor','ค้นคำอธิบายจากฐานความรู้ภายในเว็บไซต์'],notes:['STUDY JOURNAL','Anatomy Notes','จดและวาดบนมุมมองที่กำลังศึกษา']};
 let mode='atlas',kind='ecorche',specs={},activeLayers=new Set(['muscular','skeletal','sensory']),picked=null,record=null,clean=null,showLabels=true,marker=null;
-let viewer,second=null,loadID=0,ready=false,isolated=false,motion='rest',frame={},lastSig='',pickGame=null,quality=innerWidth<900?'low':'medium';
+let viewer,second=null,loadID=0,ready=false,isolated=false,frame={},lastSig='',pickGame=null,quality=innerWidth<900?'low':'medium';
 let opacity=1,clipping=null,separation=0,side='both',tool='orbit',statusTimer;
 function toast(message){$('toast').textContent=message;$('toast').classList.add('on');clearTimeout(statusTimer);statusTimer=setTimeout(()=>$('toast').classList.remove('on'),2600)}
 iconsIn();
 $('orbitControls').innerHTML=btn('orbit','orbit','หมุน Orbit')+btn('pan','pan','เลื่อน Pan')+btn('closer','plus','ซูมเข้า')+btn('further','minus','ซูมออก')+btn('reset','reset','คืนมุมมอง');
 $('studyControls').innerHTML=btn('toggleLabels','tag','ป้ายชื่อ')+btn('notebook','notes','วาดและจดโน้ต')+btn('tools','controls','เครื่องมือศึกษา');
 $('orbit').classList.add('active');$('toggleLabels').classList.add('active');
-$('moduleShelf').innerHTML=[['motion','motion','#b799f7','Motion Lab','วิเคราะห์ท่าเคลื่อนไหว'],['clinical','clinical','#78d8cf','Clinical Atlas','กายวิภาคประยุกต์'],['tcm','tcm','#e2bd78','Meridian Studio','ลมปราณและจุดฝังเข็ม'],['tutor','tutor','#8fb8fa','Atlas Tutor','ถามจากคลังความรู้']].map(([go,ic,c,en,th])=>`<button class="shelf-card" data-go="${go}" style="--card:${c}"><i class="modicon">${icon(ic,23)}</i><span><strong>${en}</strong><small>${th}</small></span><i class="next">${icon('next',13)}</i></button>`).join('');
+$('moduleShelf').innerHTML=[['clinical','clinical','#78d8cf','Clinical Atlas','กายวิภาคประยุกต์'],['tcm','tcm','#e2bd78','Meridian Studio','ลมปราณและจุดฝังเข็ม'],['tutor','tutor','#8fb8fa','Atlas Tutor','ถามจากคลังความรู้']].map(([go,ic,c,en,th])=>`<button class="shelf-card" data-go="${go}" style="--card:${c}"><i class="modicon">${icon(ic,23)}</i><span><strong>${en}</strong><small>${th}</small></span><i class="next">${icon('next',13)}</i></button>`).join('');
 const specimenChooser=document.createElement('div');specimenChooser.className='specimen-control';specimenChooser.innerHTML='<label class="field-label" for="specimen">เลือกโมเดล</label><select class="spec-select" id="specimen">'+Object.entries(labels).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+'</select>';$('systemContent').append(specimenChooser);
 function refFor(part){
  if(!part)return null;
@@ -41,7 +41,7 @@ function closeCompare(){if(!second)return;second.dispose();second=null;$('compar
 function setView(v){withBoth('setView',v);$('viewSelect').value=v;lastSig='';}
 function status(s){if(s.state==='error'){ready=false;$('liveText').textContent='OFFLINE DATA';$('loadingCard').hidden=false;$('loadingTitle').textContent='เปิดโมเดลไม่สำเร็จ';$('loadingSub').textContent=s.message||'ลองโหลดอีกครั้ง';if(!$('retryModel')){const b=document.createElement('button');b.id='retryModel';b.textContent='ลองอีกครั้ง';b.className='softbtn';b.onclick=()=>loadBody(kind);$('loadingCard').append(b)}}}
 function drawOverlay(f){
- const holder=$('labels');if(!ready||(kind==='coach'&&!marker)||mode==='academy'||pickGame||(!showLabels&&!marker)){if(holder.childNodes.length)holder.replaceChildren();lastSig='';return}
+ const holder=$('labels');if(!ready||mode==='academy'||pickGame||(!showLabels&&!marker)){if(holder.childNodes.length)holder.replaceChildren();lastSig='';return}
  let name,xy,clinical=false;
  if(marker){xy=viewer.project(marker.anchor);name=marker.label;clinical=true}
  else if(showLabels&&picked&&activeLayers.has(picked.system)){const label=viewer.labels().find(x=>x.id===picked.id);if(label){xy=label.xy;name=record?.zh||picked.label}}
@@ -49,11 +49,12 @@ function drawOverlay(f){
  if(sig===lastSig)return;lastSig=sig;
  holder.innerHTML=sig?`<div class="pinlabel ${xy[0]>67?'reverse':''} ${clinical?'marker':''}" style="left:${xy[0]}%;top:${xy[1]}%"><i></i><span>${esc(name)}</span></div>`:'';
 }
-function onFrame(f){frame=f;const oriented=['anterior','oblique','posterior'].includes(f.view);for(const el of document.querySelectorAll('.sideletter'))el.hidden=!oriented;document.querySelector('.rightmark').textContent=f.view==='posterior'?'L':'R';document.querySelector('.leftmark').textContent=f.view==='posterior'?'R':'L';drawOverlay(f);if(mode!=='motion'||!$('timeline'))return;const t=Number(f.time||0),d=Number(f.duration||0);if(document.activeElement!==$('timeline'))$('timeline').value=t;$('playTime').textContent=t.toFixed(2)+' / '+d.toFixed(2)+' s';$('playBtn').innerHTML=icon(f.playing?'pause':'play',16);$('playBtn').setAttribute('aria-label',f.playing?'หยุดชั่วคราว':'เล่น');const angles=Object.entries(f.angles||{}).filter(([,v])=>Number.isFinite(v)).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,4);$('angles').textContent=angles.map(([k,v])=>k+' '+Math.round(v)+'°').join(' · ')}
+function onFrame(f){frame=f;const oriented=['anterior','oblique','posterior'].includes(f.view);for(const el of document.querySelectorAll('.sideletter'))el.hidden=!oriented;document.querySelector('.rightmark').textContent=f.view==='posterior'?'L':'R';document.querySelector('.leftmark').textContent=f.view==='posterior'?'R':'L';drawOverlay(f)}
 async function loadBody(next,initial=null){
+ if(!Object.hasOwn(labels,next))next='ecorche';
  const serial=++loadID;closeCompare();kind=next;$('specimen').value=kind;ready=false;marker=null;isolated=false;separation=0;clipping=null;side='both';opacity=1;pickGame=null;picked=null;record=null;lastSig='';$('labels').replaceChildren();$('loadingCard').hidden=false;$('retryModel')?.remove();$('loadingTitle').textContent='Lucky Anatomy 3D';$('loadingSub').textContent='กำลังเปิด '+labels[next];$('liveText').textContent='LOADING';$('stageCredit').textContent=kind==='ecorche'?'Écorché · CC BY-SA 4.0':'Open Anatomy 3D · CC BY 4.0';
- activeLayers=new Set(kind==='coach'?['integument']:kind==='ecorche'?['muscular','skeletal','sensory']:['skeletal','cardio','respiratory','digestive','urinary','endocrine','reproductive','nervous','lymph','sensory']);drawLayers();
- try{if(!viewer) viewer=new AtlasViewer($('bodyView'),{onPick:chooseMesh,onStatus:status,onFrame});viewer.ink=false;viewer.setQuality(quality);const loaded=await viewer.load(next);if(serial!==loadID)return;if(!loaded)throw Error(viewer.status?.message||'โหลดโครงสร้างไม่สำเร็จ');await viewer.setLayers([...activeLayers]);if(serial!==loadID)return;ready=true;viewer.setMotion('rest');motion='rest';viewer.reset();setView('oblique');$('liveText').textContent='LIVE 3D';$('loadingCard').hidden=true;const part=initial|| (kind==='coach'?'skin':kind==='ecorche'?'ec_sternocostal_part_of_left_pectoralis_major':'heart');chooseMesh(part,false);if(mode==='motion')renderMotion();if(['clinical','tcm','tutor','notes'].includes(mode))mountModule();}
+ activeLayers=new Set(kind==='ecorche'?['muscular','skeletal','sensory']:['skeletal','cardio','respiratory','digestive','urinary','endocrine','reproductive','nervous','lymph','sensory']);drawLayers();
+ try{if(!viewer) viewer=new AtlasViewer($('bodyView'),{onPick:chooseMesh,onStatus:status,onFrame});viewer.ink=false;viewer.setQuality(quality);const loaded=await viewer.load(next);if(serial!==loadID)return;if(!loaded)throw Error(viewer.status?.message||'โหลดโครงสร้างไม่สำเร็จ');await viewer.setLayers([...activeLayers]);if(serial!==loadID)return;ready=true;viewer.setMotion('rest');viewer.reset();setView('oblique');$('liveText').textContent='LIVE 3D';$('loadingCard').hidden=true;const part=initial|| (kind==='ecorche'?'ec_sternocostal_part_of_left_pectoralis_major':'heart');chooseMesh(part,false);if(['clinical','tcm','tutor','notes'].includes(mode))mountModule();}
  catch(err){if(serial===loadID)status({state:'error',message:err.message})}
 }
 function selectRecord(part,r,focus){
@@ -63,32 +64,53 @@ function selectRecord(part,r,focus){
 }
 function chooseMesh(id,focus=false){
  const p=specs[kind]?.parts.find(x=>x.id===id&&x.kind==='mesh');if(!p)return;
- if(kind==='coach'&&!pickGame){picked=p;record=null;if(mode==='atlas')inspector();return}
  const r=refFor(p)||{id:p.id,en:p.label,system:p.system};
  if(pickGame){const g=pickGame;const resolved=r.id;if(!g.allowIds.includes(resolved)){toast('เลือกชิ้นส่วนที่เป็นตัวเลือกของรอบนี้');return}endPick();g.onPick(resolved);return}
  selectRecord(p,r,focus===true);
 }
-function inspector(){clean?.();clean=null;$('inspectTitle').textContent='รู้จักส่วนนี้';const h=$('insBody');if(kind==='coach'){
- h.innerHTML='<article class="coach-card"><h3>โค้ชลัคกี้</h3><p>ลากเพื่อหมุนตัวโค้ช หรือเลือกสิ่งที่อยากลอง</p><button class="coach-action" id="discoverBody">เปิดชั้นกล้ามเนื้อ</button><button class="coach-action secondary" data-go="motion">ลองขยับร่างกาย</button></article>';
- $('discoverBody').onclick=()=>loadBody('ecorche');return
- }if(!record){h.innerHTML='<p class="placeholder">แตะชิ้นส่วนหรือค้นหาคำศัพท์เพื่อเริ่มศึกษา</p>';return}
- const r=record, det=muscleDetails[r.topicId||r.id],sys=systems.find(s=>s[0]===r.system);const fields=[['origin','Origin · จุดเกาะต้น'],['insertion','Insertion · จุดเกาะปลาย'],['action','Action · หน้าที่'],['innervation','Innervation · เส้นประสาท'],['blood','Blood supply · หลอดเลือด'],['clinical','Clinical · ความสำคัญ'],['relations','Relations · โครงสร้างข้างเคียง']];
- const display=Object.fromEntries(fields.map(([k])=>[k,typeof det?.[k]==='string'?det[k]:'']));
- h.innerHTML=`<article class="spec-content"><span class="type-chip">${icon(r.system,13)}${esc(sys?.[4]||r.system)}</span><div class="term-zh" lang="zh-Hans">${esc(r.zh||'')}</div><div class="term-py">${esc(r.py)}</div><h3 lang="en">${esc(r.en)}</h3><div class="term-th">${esc(r.th||'')}</div><div class="ctaRow">${picked?`<button class="cta" id="isolate">${icon('scope',16)}${isolated?'แสดงร่างกาย':'แยกชิ้นส่วน'}</button>`:''}<button class="softbtn" id="saveTerm" aria-label="บันทึกคำศัพท์">${icon('saved',16)} ${academy.isSaved(r.id)?'บันทึกแล้ว':'เก็บศัพท์'}</button></div><div class="spec-action">${r.termRelation==='component'&&det?'<p class="source-note">หน้าที่และจุดเกาะด้านล่างอ้างถึงกล้ามเนื้อหรือกลุ่มที่ชิ้นนี้สังกัด</p>':''}<div class="micro">${display.action?'ACTION':'ANATOMY'}</div><p>${esc(display.action||r.desc||'เลือกแยกชิ้นส่วนเพื่อศึกษาพื้นผิวและขอบเขตของโครงสร้างนี้')}</p></div>${fields.filter(([k])=>display[k]&&k!=='action').map(([k,label])=>`<details class="spec-detail"><summary>${label}</summary><p>${esc(display[k])}</p></details>`).join('')}<details class="spec-detail"><summary>คำศัพท์และการออกเสียง</summary><div id="vocabSeg"></div></details><div class="source-note">${picked?'3D mesh · '+esc(picked.region||'')+' · '+esc(picked.source||labels[kind]):'เฉพาะข้อมูลประกอบ · ไม่มีชิ้นส่วนที่จับคู่โดยตรงในชุดที่เปิดอยู่'}</div></article>`;
+const labelsForDetail={action:'หน้าที่',origin:'จุดเกาะต้น',insertion:'จุดเกาะปลาย',innervation:'เส้นประสาท',blood:'หลอดเลือด',clinical:'ความสำคัญทางคลินิก',relations:'โครงสร้างข้างเคียง'};
+const regions={head:'ศีรษะ',neck:'คอ',thorax:'ทรวงอก',abdomen:'ช่องท้อง',pelvis:'เชิงกราน',arm:'แขน',leg:'ขา',hand:'มือ',foot:'เท้า',whole:'ทั่วร่างกาย'};
+let detailTimer;
+window.addEventListener('atlas-account-changed',()=>{if(mode==='atlas'&&document.querySelector('.paid-facts'))inspector()});
+function inspector(){
+ clearTimeout(detailTimer);clean?.();clean=null;
+ $('inspectTitle').textContent='รู้จักส่วนนี้';const h=$('insBody'),r=record;
+ if(!r){h.innerHTML='<p class="placeholder">แตะส่วนที่อยากรู้บนโมเดล</p>';return}
+ const topic=r.topicId||r.id, hasNotes=detailedTopics.has(topic);
+ const system=systems.find(s=>s[0]===r.system);
+ const region=regions[picked?.region]||'';
+ h.innerHTML=`<article class="spec-content"><span class="type-chip">${esc(system?.[3]||r.system)}</span>
+ <div class="term-zh" lang="zh-Hans">${esc(r.zh)}</div><div class="term-py">${esc(r.py)}</div><h3 lang="en">${esc(r.en)}</h3><div class="term-th">${esc(r.th||'')}</div>
+ ${!hasNotes&&r.desc?'<p class="hint">'+esc(r.desc)+'</p>':''}
+ ${region?'<p class="hint">บริเวณ'+esc(region)+'</p>':''}
+ <div class="ctaRow">${picked?'<button class="cta" id="isolate">'+(isolated?'แสดงร่างกาย':'แยกชิ้นส่วน')+'</button>':''}<button class="softbtn" id="saveTerm">${academy.isSaved(r.id)?'บันทึกแล้ว':'เก็บศัพท์'}</button></div>
+ ${hasNotes?'<section class="atlas-lock"><b>เรียนกล้ามเนื้อมัดนี้ให้ลึกขึ้น</b><p>หน้าที่ จุดเกาะ เส้นประสาท และความสำคัญทางคลินิก</p><button class="cta" id="openDetail">ดูรายละเอียด · Pro / Premium</button></section>':''}
+ <details class="spec-detail"><summary>คำศัพท์และการออกเสียง</summary><div id="vocabSeg"></div></details></article>`;
  if($('isolate'))$('isolate').onclick=()=>{isolated=!isolated;viewer.isolate(isolated?picked.id:false);if(isolated)viewer.focus(picked.id);else viewer.reset();inspector()};
- $('saveTerm').onclick=()=>{academy.toggleSaved(r.id);inspector()};if(r.zh)clean=renderVocabulary($('vocabSeg'),r);
+ $('saveTerm').onclick=()=>{academy.toggleSaved(r.id);inspector()};
+ if(r.zh)clean=renderVocabulary($('vocabSeg'),r);
+ const button=$('openDetail');if(!button)return;
+ button.onclick=async()=>{
+  button.disabled=true;
+  try{
+   const result=await structureDetail(topic);
+   if(!button.isConnected||mode!=='atlas')return;
+   if(!result){await openAccount();return}
+   const groupNote=r.termRelation==='component'?'<p>รายละเอียดของกลุ่มกล้ามเนื้อที่ชิ้นนี้สังกัด</p>':'';
+   button.parentElement.outerHTML='<section class="paid-facts">'+groupNote+Object.entries(labelsForDetail).filter(([key])=>result.detail[key]).map(([key,title])=>'<details class="spec-detail" '+(key==='action'?'open':'')+'><summary>'+title+'</summary><p>'+esc(result.detail[key])+'</p></details>').join('')+'</section>';
+   detailTimer=setTimeout(()=>{if(mode==='atlas'&&record===r)inspector()},Math.max(0,result.validUntil-Date.now()));
+  }catch{toast('ตรวจสิทธิ์ไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง')}finally{button.disabled=false}
+ };
 }
 function drawSystemInfo(id){const s=systems.find(s=>s[0]===id);const next=Object.values(specs).find(sp=>sp.id!==kind&&sp.parts.some(p=>p.system===id&&p.kind==='mesh'));dialog(s[4],`<p class="hint">${esc(s[1])} · ${esc(s[2])} · ${esc(s[3])}</p><div class="formblock"><p>ชุด ${esc(labels[kind])} ไม่มีชิ้นส่วนในชั้นนี้</p></div>${next?'<button id="switchSystem" class="cta">เปิดชุด '+esc(labels[next.id])+'</button>':''} <button class="softbtn" id="systemWords">ดูศัพท์ระบบนี้</button>`);if(next)$('switchSystem').onclick=async()=>{$('modal').close();await loadBody(next.id);if(ready){activeLayers=new Set([id]);viewer.setLayers([...activeLayers]);drawLayers();const p=next.parts.find(p=>p.kind==='mesh'&&p.system===id);chooseMesh(p.id)}};$('systemWords').onclick=()=>search('',id)}
 $('layers').onclick=e=>{const b=e.target.closest('[data-layer]');if(!b)return;const id=b.dataset.layer;if(!specs[kind]?.parts.some(p=>p.system===id&&p.kind==='mesh')){drawSystemInfo(id);return}if(activeLayers.has(id))activeLayers.delete(id);else activeLayers.add(id);withBoth('setLayers',[...activeLayers]);drawLayers();lastSig='';if(!activeLayers.size)toast('ปิดทุกชั้นแล้ว เลือกชั้นเพื่อแสดงโมเดล')};
 $('toggleSystems').onclick=()=>{const open=$('systemPanel').classList.toggle('expanded');$('toggleSystems').setAttribute('aria-expanded',open)};
 $('specimen').onchange=e=>loadBody(e.target.value);
 function meshIds(){
- if(kind==='coach')return [...new Set((specs.ecorche?.parts||[]).map(p=>refFor(p)?.id).filter(Boolean))];
  return [...new Set(allRecords().filter(({p,r})=>r&&activeLayers.has(p.system)).map(({r})=>r.id))]}
 let academy;
 function initAcademy(){const terms=new Map(atlas.map(r=>[r.id,r]));for(const sp of Object.values(specs))for(const p of sp.parts){const r=refFor(p);if(r?.zh&&!terms.has(r.id))terms.set(r.id,r)}
  academy=createAcademy({host:$('academyHost'),terms:[...terms.values()],meshIds,startPick:async g=>{
- if(kind==='coach')await loadBody('ecorche');
  if(!ready)throw Error('กรุณาเปิดชุดโมเดลก่อน');pickGame=g;closeCompare();$('academyHost').hidden=true;$('lab').hidden=false;$('systemPanel').hidden=true;$('inspector').hidden=true;$('lab').classList.add('quizpick');viewer.setMotion('rest');viewer.isolate(false);viewer.select(null);viewer.reset();$('labels').replaceChildren();$('pickTask').hidden=false;$('pickTask').innerHTML='<b>แตะ '+esc(terms.get(g.targetId)?.zh||g.targetId)+'</b><button class="softbtn" id="cancelPick">กลับ</button>';$('cancelPick').onclick=()=>{endPick();g.onCancel()};return endPick;
  },onExplore:id=>focusTopic(id),onProgress:p=>{$('level').textContent='Level '+p.level}});$('level').textContent='Level '+academy.stats().level;
 }
@@ -104,17 +126,11 @@ function mountModule(){clean?.();clean=null;const fn={clinical:mountClinical,tcm
 function go(next,academyMode){
  if(!pages[next]||!academy)return;const prior=mode;
  if(pickGame){const g=pickGame;endPick();g.onCancel()}
- if(prior==='academy')academy.leave();if(prior==='motion'&&next!=='motion'){viewer?.setMotion('rest');motion='rest'}clean?.();clean=null;marker=null;lastSig='';mode=next;
+ if(prior==='academy')academy.leave();clean?.();clean=null;marker=null;lastSig='';mode=next;
  [$('kicker').textContent,$('page-title').textContent,$('subtitle').textContent]=pages[mode];document.querySelectorAll('#primary button').forEach(b=>b.classList.toggle('active',b.dataset.go===next));$('lab').hidden=mode==='academy';$('academyHost').hidden=mode!=='academy';$('moduleShelf').hidden=mode==='academy';if(next==='academy'){closeCompare();academy.open(academyMode);return}
- if(mode==='atlas')inspector();else if(mode==='motion'){if(motion==='rest'&&ready){motion='walk';viewer.setMotion(motion);viewer.setRoles(true)}renderMotion()}else mountModule();
+ if(mode==='atlas')inspector();else mountModule();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-function renderMotion(){
- clean?.();clean=null;$('inspectTitle').textContent='เลือกท่า';const h=$('insBody');const m=motionLibrary[motion];h.innerHTML=`<div class="motion-panel"><label class="field-label" for="motionSelect">เลือกจาก ${Object.keys(motionLibrary).length} ท่า</label><select class="spec-select" id="motionSelect"><option value="rest">ท่ากายวิภาค · Rest</option>${Object.entries(motionLibrary).map(([id,e])=>`<option value="${id}" ${motion===id?'selected':''}>${esc(e.th)} · ${esc(e.en)}</option>`).join('')}</select>${m?`<h3>${esc(m.zh)}</h3><span class="term-py">${esc(m.py)}</span><p class="hint">${esc(m.tip||m.th)}</p><div class="formblock"><div class="ctrlrow"><button id="restartMotion" class="softbtn" title="เริ่มใหม่" aria-label="เริ่มใหม่">${icon('reset',16)}</button><button id="prevFrame" class="softbtn" aria-label="ย้อนหลัง 1 เฟรม">${icon('back',15)}</button><button id="playBtn" class="cta" aria-label="เล่นหรือหยุด">${icon('play',16)}</button><button id="nextFrame" class="softbtn" aria-label="เดินหน้า 1 เฟรม">${icon('step',15)}</button></div><div class="ctrlrow"><input type="range" id="timeline" min="0" max="${m.duration}" step="0.01" value="0" aria-label="Motion timeline"></div><div id="playTime" class="motion-meta"></div><label class="dialog-row">ความเร็ว <select id="speed"><option>.25</option><option>.5</option><option selected>1</option><option>1.5</option></select></label></div><div class="formblock"><label class="dialog-row"><b>Muscle roles</b><input type="checkbox" id="roles" checked></label><div class="roles">${Object.entries(m.roles).map(([k,ids])=>`<div class="role"><i style="background:${roleColors[k]}"></i><div><b>${k}</b> · ${ids.map(t=>esc(byId[t]?.th||t)).join(', ')}</div></div>`).join('')}</div></div><div class="field-label">MODEL JOINT ANGLES</div><div id="angles" class="motion-meta"></div>`:''}<p class="source-note">มุมและการยืดของพื้นผิวเป็นค่าประมาณจากโครงโมเดล บทบาทกล้ามเนื้ออ้างถึงช่วงการเคลื่อนไหวของท่า</p></div>`;
- $('motionSelect').onchange=e=>{motion=e.target.value;viewer?.setMotion(motion);viewer?.setPlayback({speed:1,playing:motion!=='rest',time:0});viewer?.setRoles(true);renderMotion()};if(!m)return;
- $('restartMotion').onclick=()=>viewer.setPlayback({time:0,playing:true});$('playBtn').onclick=()=>viewer.setPlayback({playing:!frame.playing});$('prevFrame').onclick=()=>viewer.setPlayback({time:Math.max(0,(frame.time||0)-1/30),playing:false});$('nextFrame').onclick=()=>viewer.setPlayback({time:Math.min(m.duration,(frame.time||0)+1/30),playing:false});
- $('timeline').oninput=e=>viewer.setPlayback({time:+e.target.value,playing:false});$('speed').onchange=e=>viewer.setPlayback({speed:+e.target.value});$('roles').onchange=e=>viewer.setRoles(e.target.checked);
-}
 function search(initial='',systemFilter=''){
  dialog('Structure library',`<label class="search-field">${icon('search')}<input id="query" placeholder="中文 / pinyin / ไทย / English" autocomplete="off"></label><div class="filters"><select id="searchSystem" class="formselect"><option value="">ทุกระบบ</option>${systems.map(s=>`<option value="${s[0]}">${s[4]}</option>`).join('')}</select><select id="searchType" class="formselect"><option value="">ทุกรายการ</option><option value="mesh">เฉพาะโมเดล 3D</option><option value="text">เฉพาะข้อมูล</option></select></div><div class="hint" id="resultCount"></div><div class="result-list" id="searchResults"></div>`);$('query').value=initial;$('searchSystem').value=systemFilter;
  const raw=[];const known=new Set();for(const sp of [specs[kind],...Object.values(specs).filter(sp=>sp.id!==kind)].filter(Boolean)){for(const p of sp.parts){if(p.kind!=='mesh'||known.has(p.id))continue;known.add(p.id);const r=refFor(p);if(r)raw.push({r,p,sp:sp.id})}}
@@ -143,7 +159,7 @@ async function settings(){dialog('Lab settings',`<label class="dialog-row">ค�
 $('settings').onclick=settings;
 try{quality=localStorage.getItem('lucky-quality')||quality}catch{}
 async function init(){
- try{const manifests=await Promise.all(['./models/manifest.json','./models/ecorche/manifest.json'].map(async u=>{const resp=await fetch(u);if(!resp.ok)throw Error(resp.status+' '+u);return resp.json()}));for(const m of manifests)for(const sp of m.specimens)specs[sp.id]=sp;specs.coach={...specs.male,id:'coach',parts:specs.male.parts.filter(p=>p.id==='skin')};initAcademy();await loadBody('coach');const topic=new URLSearchParams(location.search).get('study');if(topic&&byId[topic])await focusTopic(topic);}
+ try{const manifests=await Promise.all(['./models/manifest.json','./models/ecorche/manifest.json'].map(async u=>{const resp=await fetch(u);if(!resp.ok)throw Error(resp.status+' '+u);return resp.json()}));for(const m of manifests)for(const sp of m.specimens)specs[sp.id]=sp;initAcademy();await loadBody('ecorche');const topic=new URLSearchParams(location.search).get('study');if(topic&&byId[topic])await focusTopic(topic);}
  catch(e){status({state:'error',message:e.message});if(!academy)initAcademy()}
  import('../sw.js').then(m=>m.registerOffline()).catch(()=>{});
 }

@@ -1,8 +1,9 @@
+import {muscleDetails} from './structure-notes.mjs';
 const lessons=[
  ['shoulder','肩关节','jiān guānjié','ข้อไหล่และกล้ามเนื้อหมุนข้อไหล่','Shoulder', ['scapula','deltoid','supraspinatus'],['ค้นหากระดูกสะบักและหมุนไปด้านหลัง ระบุสันสะบักก่อนเปิดชั้นกล้ามเนื้อ','เปรียบเทียบตำแหน่งเดลทอยด์กับกล้ามเนื้อเหนือสันสะบัก แล้วบันทึกว่าชิ้นใดอยู่ตื้นกว่า'],'โครงสร้างกระดูกใดใช้เป็นหลักอ้างอิงในการหาตำแหน่ง supraspinatus?','scapula'],
- ['elbow','肘关节','zhǒu guānjié','ข้อศอกและกล้ามเนื้อคู่ตรงข้าม','Elbow',['humerus','biceps','triceps'],['หากระดูกต้นแขน แล้วแยกกล้ามเนื้อด้านหน้าและด้านหลังต้นแขน','เปิด Motion Lab เลือก Biceps curl หยุดระหว่างงอศอกและเปรียบเทียบแนวกล้ามเนื้อ'],'กล้ามเนื้อใดทำหน้าที่เหยียดข้อศอกเป็นหลัก?','triceps'],
+ ['elbow','肘关节','zhǒu guānjié','ข้อศอกและกล้ามเนื้อคู่ตรงข้าม','Elbow',['humerus','biceps','triceps'],['หากระดูกต้นแขน แล้วแยกกล้ามเนื้อด้านหน้าและด้านหลังต้นแขน','สลับมุมด้านหน้าและด้านหลังเพื่อเปรียบเทียบตำแหน่งไบเซปส์กับไตรเซปส์'],'กล้ามเนื้อใดทำหน้าที่เหยียดข้อศอกเป็นหลัก?','triceps'],
  ['thorax','胸部','xiōng bù','ทรวงอกและตำแหน่งหัวใจ','Thorax',['sternum','heart','rib'],['เปิดโมเดลอวัยวะเพศชายหรือหญิง แล้วเลือกหัวใจ','สลับเปิดปิดชั้นกระดูก ดูความสัมพันธ์ระหว่างหัวใจกับกระดูกอกในมุมด้านข้าง'],'กระดูกใดอยู่ด้านหน้าหัวใจในแนวกึ่งกลางทรวงอก?','sternum'],
- ['pelvis','骨盆','gǔ pén','เชิงกรานและสะโพก','Pelvis',['sacrum','femur','gluteus'],['เปิดมุม posterior แล้วหากระดูกกระเบนเหน็บ','แยกกล้ามเนื้อก้นใหญ่แล้วกลับมาเทียบกับกระดูกต้นขาในท่าสควอต'],'โครงสร้างใดเป็นกระดูกแกนกลางทางด้านหลังของเชิงกราน?','sacrum'],
+ ['pelvis','骨盆','gǔ pén','เชิงกรานและสะโพก','Pelvis',['sacrum','femur','gluteus'],['เปิดมุม posterior แล้วหากระดูกกระเบนเหน็บ','แยกกล้ามเนื้อก้นใหญ่แล้วกลับมาเทียบกับกระดูกต้นขาในมุมด้านข้าง'],'โครงสร้างใดเป็นกระดูกแกนกลางทางด้านหลังของเชิงกราน?','sacrum'],
  ['knee','膝关节','xī guānjié','ข้อเข่าในมุมหน้าและด้านข้าง','Knee',['patella','femur','tibia'],['ค้นหาสะบ้าแล้วเปลี่ยนระหว่าง anterior และ lateral','เปรียบเทียบตำแหน่งสะบ้ากับกระดูกต้นขาและกระดูกหน้าแข้ง'],'กระดูกใดอยู่ในเอ็นกล้ามเนื้อ quadriceps ด้านหน้าข้อเข่า?','patella'],
  ['eye','眼球','yǎn qiú','ลูกตาและทางผ่านแสง','Eye',['cornea','sclera','retina'],['ค้นกระจกตาและตาขาว แล้วสังเกตขอบเขตของสองชิ้น','อ่านหน้าที่จอตาจากคลังศัพท์ จากนั้นเรียงลำดับทางเดินของแสงจากด้านหน้าไปด้านหลัง'],'โครงสร้างใดมีเซลล์รับแสง?','retina']
 ];
@@ -49,6 +50,12 @@ export async function plans({env,route,user,token,body,method,origin,db}){
  if(db){const old=await db.prepare('SELECT until_ts FROM members WHERE uid=?').bind(user.id).first();if(old?.until_ts>Date.now()/1000&&state.tier==='free')state.tier='pro'}
  state.manage=!!customer;
  if(route==='plans')return state;
+ if(route==='plan-structure'){
+  if(!['pro','premium'].includes(state.tier))fail('รายละเอียดนี้สำหรับ Pro และ Premium',403);
+  const id=body?.id;
+  if(typeof id!=='string'||!Object.hasOwn(muscleDetails,id))fail('ยังไม่มีบทละเอียดของโครงสร้างนี้',404);
+  return {detail:muscleDetails[id],validUntil:Math.min(Date.now()+300000,state.trialUntil>Date.now()&&!state.paid?state.trialUntil:Infinity)};
+ }
  if(route==='plan-lesson'){
   const i=catalog.findIndex(c=>c.id===body?.id);if(i<0)fail('ไม่พบบทเรียน',404);
   if(tiers.indexOf(state.tier)<tiers.indexOf(summaries[i].tier))fail('บทนี้ล็อกอยู่ในแพ็กเกจ '+summaries[i].tier,403);

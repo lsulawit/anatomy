@@ -1,6 +1,6 @@
 {
-  "version": "2ddaba75cbc2738f08ddbed2",
-  "bytes": 102418607,
+  "version": "c94c8449e89218da72aa576b",
+  "bytes": 102366385,
   "files": [
     {
       "path": "academy/ACADEMY.md",
@@ -106,8 +106,8 @@
     },
     {
       "path": "data/curriculum.js",
-      "bytes": 3633,
-      "sha256": "5a48201c9a5095fdde805d9d8de6433b4b0322f13123970d4512986f1b62dd85",
+      "bytes": 3634,
+      "sha256": "45b9174540efd942b155941e3789c4d0ab7380c8621f4d923a9b1d21da43ff14",
       "shell": true
     },
     {
@@ -124,8 +124,8 @@
     },
     {
       "path": "data/muscles.js",
-      "bytes": 48960,
-      "sha256": "4930ae61a077e2fb39cd7639f68dbc89b668a2af30f30ff2de774fbb1d2351da",
+      "bytes": 702,
+      "sha256": "c8bf908860a793890ceb870273775fd18d749996cb523ffb3541bf7521c8526c",
       "shell": true
     },
     {
@@ -214,8 +214,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 6597,
-      "sha256": "861d28985325acf626f3dd83fb251033227790f985ab8b2fce18056e9fb64a38",
+      "bytes": 6504,
+      "sha256": "7d530db9bad48829f8c0131275135e913e13dbc0a4590b101d6cb64793c2a513",
       "shell": true
     },
     {
@@ -658,14 +658,14 @@
     },
     {
       "path": "study/tutor.js",
-      "bytes": 12916,
-      "sha256": "717511982da3a8b4692540f34646e35210db18dbadcedebbfc8d6572fa4dabaa",
+      "bytes": 12662,
+      "sha256": "88ca82c8d221798a7c245a609e7a8ad4308010491d9a2437b11fa83cbb0e5a1e",
       "shell": true
     },
     {
       "path": "ui/app.js",
-      "bytes": 35164,
-      "sha256": "79569877d4424e7062a895030bc4655513d9dcb8c9ab73565fbd58a40507e86b",
+      "bytes": 30718,
+      "sha256": "009aedecc5c6c08f59a805b3cee777c7452829ac1ae5c0bcfb56ee27728fb88a",
       "shell": true
     },
     {
@@ -718,14 +718,14 @@
     },
     {
       "path": "ui/membership.js",
-      "bytes": 6679,
-      "sha256": "97e3340fa26fb49578dd9a9f264e2d18aa1aa0bd568ae5940e2fd3b2fc81ae34",
+      "bytes": 7323,
+      "sha256": "71979fe119d6071213876b71a9a438244cbc5ead846d5267026a3e0c0285a219",
       "shell": true
     },
     {
       "path": "ui/studio.css",
-      "bytes": 6002,
-      "sha256": "da926964c6199960ee34a76e30cd5d82df79313c284bc2e385202d2310d7e4e8",
+      "bytes": 6186,
+      "sha256": "749cf4a6acc1028a0075aa80e34893f7bf2432ba82404b80f3087dc75fe2790f",
       "shell": true
     }
   ]
