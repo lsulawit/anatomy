@@ -4,3 +4,17 @@
 .account-dialog.account-only{width:min(450px,94vw);padding:clamp(22px,5vw,36px);background:radial-gradient(ellipse at 100% 0%,#263d5e,transparent 58%),#101927}.account-dialog[open]{animation:ac-enter .18s ease-out}.ac-brand{display:flex;align-items:center;gap:10px;font-weight:650;margin-bottom:24px;color:#dfeafa}.account-dialog .trial-label{margin:18px 0 12px;color:#ead4ac}.account-only .ac-primary{width:100%;margin-bottom:10px;background:#edf3ff;color:#17283f;font-weight:650}.account-dialog button,.account-dialog summary{min-height:44px}.account-dialog :focus-visible{outline:3px solid #abd4ff;outline-offset:2px}.member-pass{padding:20px;border-radius:16px;background:linear-gradient(125deg,#394550,#202733);margin-bottom:15px;overflow-wrap:anywhere}.member-pass strong{letter-spacing:.13em}.pass-pro{background:linear-gradient(125deg,#194782,#142b43)}.pass-premium{background:linear-gradient(125deg,#3b362d,#13141b);border:1px solid #ac925d}.ac-avatar{border-radius:50%;width:46px;height:46px;float:right}.account-dialog a{color:#c3e2ff}.account-dialog form{display:grid;gap:8px;margin:12px 0}.account-dialog input,.account-dialog select{font:inherit;max-width:100%}.account-dialog button:disabled{cursor:wait}.account-dialog .ac-row{align-items:center}.account-dialog [role=status]:empty{display:none}@keyframes ac-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.account-dialog[open]{animation:none}} 
 .signin-intro{min-height:110px;padding:8px 105px 10px 0;background:linear-gradient(to right,#121c2c00 78%,#121c2c10),url('./member-portrait.webp') right top / 100px auto no-repeat}.signin-intro h2{line-height:1.15;font-size:clamp(24px,4vw,36px)}.ac-primary img{vertical-align:middle;margin-right:6px}.member-pass:after{content:"";display:block;width:60px;height:2px;background:currentColor;opacity:.5}.account-dialog .ac-primary:disabled{opacity:.7}.account-dialog [role=status]:not(:empty){border-left:2px solid #d5bd85;padding-left:9px}
 .visit-row{display:flex;align-items:center;gap:12px}.visit-row meter{flex:1}
+
+.account-dialog .ac-segment{display:inline-flex;gap:2px;padding:3px;background:#0c1523;border:1px solid #47556b;border-radius:14px}
+.ac-segment button{border:0;background:transparent;color:#c5d0df;padding-inline:20px}
+.ac-segment button[aria-pressed=true]{background:#cbdff7;color:#10273e;box-shadow:0 1px 5px #0005}
+.ac-card .ac-current{display:inline-block;vertical-align:middle;padding:3px 8px;border-radius:20px;background:#ffffff16;color:#e6eef7;font:600 12px/1.5 Anuphan,system-ui}
+.ac-cards .plan-pro{background:linear-gradient(145deg,#24476a,#15283f);box-shadow:inset 0 3px #78bdfb}
+.ac-cards .plan-pro strong{color:#b6dcff}
+.ac-cards .plan-premium{background:linear-gradient(145deg,#433c36,#20202a);box-shadow:inset 0 3px #ebc787}
+.ac-card ul{box-sizing:border-box}
+.account-dialog .account-switch{margin-bottom:10px;color:#d6e9ff}
+.account-only .ac-segment{display:flex}.account-only .ac-segment button{flex:1}
+.account-only .ac-primary{display:flex;align-items:center;justify-content:center;min-height:50px}
+.member-pass{border:1px solid #ffffff33;box-shadow:inset 0 1px #ffffff25}
+@media(max-width:450px){.signin-intro{padding-right:85px;background-size:80px auto}.comparison th,.comparison td{overflow-wrap:anywhere}.comparison table{font-size:13px}}
