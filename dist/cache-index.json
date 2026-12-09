@@ -1,6 +1,6 @@
 {
-  "version": "225f279065489deb2a2171f8",
-  "bytes": 102368271,
+  "version": "09af9750569488e7ed2e4282",
+  "bytes": 102370415,
   "files": [
     {
       "path": "academy/ACADEMY.md",
@@ -214,8 +214,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 6504,
-      "sha256": "7d530db9bad48829f8c0131275135e913e13dbc0a4590b101d6cb64793c2a513",
+      "bytes": 6519,
+      "sha256": "5f4c456d572b077c5ae3bd4ede0decf9c1e3ccfbfda140bf30780a279b214d6a",
       "shell": true
     },
     {
@@ -627,6 +627,12 @@
       "shell": true
     },
     {
+      "path": "plans.html",
+      "bytes": 2126,
+      "sha256": "b1cd5a6fc4e84238c41049ff8d2a625681df24cbc35cd734b398d0cd263d8947",
+      "shell": true
+    },
+    {
       "path": "study/atlases.js",
       "bytes": 9503,
       "sha256": "04e1202bfba8dbbeb5576d80f711caa4ffef70066877deaca4077219ac1b6a7d",
@@ -718,8 +724,8 @@
     },
     {
       "path": "ui/membership.js",
-      "bytes": 8136,
-      "sha256": "b87a33ffe3947baa3081cf46351f394aea42eae6d0bbf35bc6dd9b00a7159eb8",
+      "bytes": 8139,
+      "sha256": "510441e4f1e35e99bbb07f3efac373acff21ac9396b0119ff1c5b581fa8c69f1",
       "shell": true
     },
     {

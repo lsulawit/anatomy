@@ -54,11 +54,11 @@ export async function structureDetail(id){
  catch(error){if(error.status===401||error.status===403)return null;throw error}
 }
 export async function open(){
- if(!dialog.open)dialog.showModal();const seq=++generation;dialog.innerHTML=close+'<p>กำลังโหลดบัญชี…</p>';
+ if(!dialog.open)dialog.showModal();const seq=++generation;state={tier:'free',options:{},lessons:[]};draw();
  try{
   await ensureAuth();
   const next=await api('plans');if(seq!==generation)return;state=next;draw();
- }catch{if(seq===generation)dialog.innerHTML=close+'<p>โหลดแพ็กเกจไม่สำเร็จ</p><button data-act="retry">ลองอีกครั้ง</button>'}
+ }catch{if(seq===generation)dialog.querySelector('[role=status]').innerHTML='โหลดบัญชีไม่สำเร็จ <button data-act="retry">ลองอีกครั้ง</button>'}
 }
 dialog.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const act=b.dataset.act,id=b.dataset.id;
@@ -76,5 +76,5 @@ dialog.addEventListener('click',async e=>{
  else if(act==='back')draw();
  }catch(x){const el=dialog.querySelector('[role=status]');if(el)el.textContent=x.message}finally{busy=false;b.disabled=false}
 });
-document.querySelectorAll('a.member-link,[data-membership]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+document.querySelectorAll('a.member-link:not(.pricing-link),[data-membership]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
 if(document.body.dataset.account==='open')open();
