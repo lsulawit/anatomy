@@ -24,3 +24,5 @@ Clinical, anatomy, TCM and question citations are attached to the corresponding 
 Anuphan and Space Grotesk (Google Fonts), SIL Open Font License 1.1. Subset WOFF files and accompanying license texts are in dist/ui/fonts/.
 
 The Lucky sports coach adapts the credited Open Anatomy male body surface with original hair styling, sportswear, colors and approximate motion weights. The adapted surface is provided under CC BY 4.0.
+
+The blue membership portrait (`dist/ui/member-portrait.webp`) is an orthographic render and recolouring of the Écorché head, neck and thorax. BodyParts3D © The Database Center for Life Science and Z-Anatomy by Gauthier Kervyn. Portrait distributed under CC BY-SA 4.0. See [source credits](dist/models/ecorche/UPSTREAM-ATTRIBUTION.md).

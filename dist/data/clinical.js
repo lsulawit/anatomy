@@ -1,47 +1,127 @@
-import {sources} from './sources.js';
-
-// Each anchor marks a teaching region on a neutral body. No patient-specific geometry is used.
-const cases = [
-  ['cluneal-entrapment','臀上皮神经卡压','tún shàng pí shénjīng kǎyā','เส้นประสาทผิวหนังก้นส่วนบนถูกกดทับ','Superior cluneal nerve entrapment',
-   ['cluneal','iliaccrest','thoracolumbarfascia'],'แขนงรับความรู้สึกจากแขนงหลังของเส้นประสาทไขสันหลังข้ามสันกระดูกอิเลียมไปเลี้ยงผิวหนังก้นส่วนบน ตำแหน่งแขนงแตกต่างกันในแต่ละคน',
-   'บางแขนงผ่านช่องระหว่างพังผืดทรวงอกและเอวกับสันกระดูก เมื่อถูกกดอาจปวดเฉพาะจุดที่ขอบเชิงกรานด้านหลังและร้าวสู่ก้น',
-   'ตามสันกระดูกอิเลียมด้านหลัง ห่างจากแนวกึ่งกลางออกไปทางด้านข้าง','cluneal','posterior',[.045,.561,-.055]],
-  ['sciatic-course','坐骨神经损伤','zuògǔ shénjīng sǔnshāng','การบาดเจ็บของเส้นประสาทไซอาติก','Sciatic nerve injury',
-   ['sciatic','piriformis','gluteus','hamstrings'],'ใยจาก L4–S3 รวมเป็นเส้นประสาทไซอาติก ผ่านลึกต่อกล้ามเนื้อก้นใหญ่เข้าต้นขาหลัง แล้วแยกเป็นแขนงทิเบียลและไฟบูลาร์ร่วม',
-   'รอยโรคที่ลำต้นอาจกระทบการทำงานของทั้งสองแขนง ขอบเขตความอ่อนแรงและความรู้สึกที่เปลี่ยนไปขึ้นกับระดับของรอยโรค',
-   'ก้นส่วนลึกราวกึ่งกลางระหว่างปุ่มนั่งและปุ่มใหญ่ของกระดูกต้นขา','sciatic','posterior',[.065,.468,-.047]],
-  ['carpal-tunnel','腕管综合征','wànguǎn zōnghézhēng','กลุ่มอาการอุโมงค์ข้อมือ','Carpal tunnel syndrome',
-   ['median','carpal','foreflex'],'เส้นประสาทมีเดียนและเอ็นงอนิ้วเก้าเส้นผ่านช่องที่ล้อมด้วยกระดูกข้อมือและเอ็นขวางข้อมือ',
-   'ความดันในช่องสูงขึ้นจนอาจกดเส้นประสาทมีเดียน ทำให้ชาด้านฝ่ามือของนิ้วหัวแม่มือ นิ้วชี้ นิ้วกลาง และครึ่งนิ้วนางด้านนิ้วหัวแม่มือ',
-   'ฝ่ามือด้านข้อมือ ใต้เอ็นขวางข้อมือ','carpal','anterior',[.145,.456,.023]],
-  ['lumbar-disc','腰椎间盘突出','yāozhuī jiānpán tūchū','หมอนรองกระดูกสันหลังเอวเคลื่อน','Lumbar disc herniation',
-   ['intervertebraldisc','lumbar','spinalnerve'],'หมอนรองกระดูกมีวงเส้นใยด้านนอกรอบแกนวุ้นตรงกลาง อยู่ระหว่างตัวกระดูกสันหลัง',
-   'เนื้อหมอนรองยื่นออกจากขอบเขตเดิม การกดหรือระคายรากประสาทใกล้เคียงอาจทำให้ปวดร้าวลงขา ตำแหน่งรอยโรคและรากที่ได้รับผลต้องพิจารณาร่วมกัน',
-   'แนวกลางหลังระดับเอว ภาพชี้บริเวณโดยประมาณ','lumbar','posterior',[.018,.574,-.052]],
-  ['rotator-cuff','肩袖撕裂','jiānxiù sīliè','เอ็นกล้ามเนื้อกลุ่มหมุนไหล่ฉีก','Rotator cuff tear',
-   ['supraspinatus','infraspinatus','teresminor','subscapularis','humerus'],'เอ็นกล้ามเนื้อสี่มัดโอบหัวกระดูกต้นแขนและช่วยให้หัวกระดูกอยู่ในเบ้าระหว่างเคลื่อนไหว',
-   'เมื่อเอ็นฉีกบางส่วนหรือขาดตลอดความหนา การถ่ายแรงช่วงยกหรือหมุนแขนอาจลดลง มัดเหนือสันสะบักเป็นตำแหน่งที่พบการฉีกได้บ่อย',
-   'ด้านบนและด้านข้างของหัวกระดูกต้นแขน ใต้ปุ่มอะโครเมียน','cuff','anterior',[.113,.817,.009]],
-  ['piriformis-syndrome','梨状肌综合征','lízhuàngjī zōnghézhēng','กลุ่มอาการกล้ามเนื้อพิริฟอร์มิส','Piriformis syndrome',
-   ['piriformis','sciatic','sacrum'],'กล้ามเนื้อพิริฟอร์มิสผ่านช่อง greater sciatic foramen ส่วนเส้นประสาทไซอาติกมักออกใต้กล้ามเนื้อ รูปแบบทางกายวิภาคแปรผันได้',
-   'การระคายเส้นประสาทในบริเวณก้นส่วนลึกอาจทำให้ปวดก้นร้าวลงขา อาการคล้ายรอยโรคจากหลังส่วนเอวได้',
-   'ก้นส่วนลึก ใต้กล้ามเนื้อก้นใหญ่ ระหว่างกระเบนเหน็บและปุ่มใหญ่ของกระดูกต้นขา','piriformis','posterior',[.062,.502,-.048]],
-  ['clavicle-fracture','锁骨骨折','suǒgǔ gǔzhé','กระดูกไหปลาร้าหัก','Clavicle fracture',
-   ['clavicle','sternum','scapula'],'ไหปลาร้าพาดจากยอดกระดูกอกถึงปุ่มอะโครเมียนของสะบัก เป็นคานช่วยคงระยะหัวไหล่จากทรวงอก',
-   'รอยหักมักอยู่ช่วงกลางลำกระดูก ส่วนปลายกระดูกอาจเคลื่อนจากแนวเดิม ภาพชุดนี้ชี้บริเวณที่พบบ่อย',
-   'กึ่งกลางแนวโค้งของไหปลาร้าด้านหน้า','clavicle','anterior',[.058,.811,.045]],
-  ['hamstring-strain','腘绳肌拉伤','guóshéngjī lāshāng','กล้ามเนื้อต้นขาด้านหลังบาดเจ็บ','Hamstring strain',
-   ['hamstrings','bicepsfem','semiten','semimem'],'กล้ามเนื้อหลังต้นขาช่วยงอเข่าและเกือบทุกมัดช่วยเหยียดสะโพก แรงจากกล้ามเนื้อส่งผ่านรอยต่อไปยังเอ็น',
-   'ระหว่างเร่งฝีเท้าหรือยืดกล้ามเนื้อภายใต้แรงสูง เส้นใยกล้ามเนื้อหรือรอยต่อกล้ามเนื้อกับเอ็นอาจฉีก ระดับการบาดเจ็บมีได้ตั้งแต่เล็กน้อยถึงขาด',
-   'ด้านหลังต้นขา บริเวณท้องกล้ามเนื้อและรอยต่อกับเอ็น','hamstring','posterior',[.06,.392,-.046]],
-  ['cubital-tunnel','肘管综合征','zhǒuguǎn zōnghézhēng','เส้นประสาทอัลนาร์ถูกกดที่ศอก','Cubital tunnel syndrome',
-   ['ulnar','humerus','ulna'],'เส้นประสาทอัลนาร์โค้งผ่านด้านหลังปุ่มกระดูกต้นแขนด้านใน เข้าสู่ปลายแขนทางอุโมงค์บริเวณข้อศอก',
-   'เส้นประสาทที่ถูกกดหรือถูกยืดบริเวณนี้อาจทำให้ชานิ้วก้อยกับครึ่งนิ้วนางด้านนิ้วก้อย และกล้ามเนื้อมัดเล็กของมืออาจอ่อนแรง',
-   'หลังปุ่มกระดูกต้นแขนด้านในที่ข้อศอก','cubital','posterior',[.119,.642,-.023]],
-  ['retinal-detachment','视网膜脱离','shìwǎngmó tuōlí','จอตาลอก','Retinal detachment',
-   ['retina','vitreous','choroid','eye'],'จอประสาทตาส่วนรับแสงแนบกับชั้นเยื่อบุผิวมีสี โดยมีวุ้นตาอยู่ด้านในและชั้นคอรอยด์อยู่ด้านนอก',
-   'ในชนิดที่เกิดจากรอยฉีก ของเหลวผ่านรอยฉีกไปใต้จอตา ทำให้ส่วนรับแสงแยกจากชั้นเยื่อบุผิวมีสี จุดลอยเพิ่มกะทันหัน แสงวาบ หรือเงาม่านเป็นอาการที่ต้องตรวจตาเร่งด่วน',
-   'ผนังด้านหลังลูกตา หมุดภายนอกระบุเบ้าตาสำหรับเข้าสู่บทเรียน','retina','anterior',[.018,.933,.052]]
+export const clinicalCases = [
+  {
+    "id": "cluneal-entrapment",
+    "zh": "臀上皮神经卡压",
+    "th": "เส้นประสาทผิวหนังก้นส่วนบนถูกกดทับ",
+    "en": "Superior cluneal nerve entrapment",
+    "structureIds": [
+      "cluneal",
+      "iliaccrest",
+      "thoracolumbarfascia"
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23641672/"
+  },
+  {
+    "id": "sciatic-course",
+    "zh": "坐骨神经损伤",
+    "th": "การบาดเจ็บของเส้นประสาทไซอาติก",
+    "en": "Sciatic nerve injury",
+    "structureIds": [
+      "sciatic",
+      "piriformis",
+      "gluteus",
+      "hamstrings"
+    ],
+    "source": "https://www.ncbi.nlm.nih.gov/books/NBK482431/"
+  },
+  {
+    "id": "carpal-tunnel",
+    "zh": "腕管综合征",
+    "th": "กลุ่มอาการอุโมงค์ข้อมือ",
+    "en": "Carpal tunnel syndrome",
+    "structureIds": [
+      "median",
+      "carpal",
+      "foreflex"
+    ],
+    "source": "https://www.orthoinfo.org/bodypart/hand-wrist/carpal-tunnel-syndrome/"
+  },
+  {
+    "id": "lumbar-disc",
+    "zh": "腰椎间盘突出",
+    "th": "หมอนรองกระดูกสันหลังเอวเคลื่อน",
+    "en": "Lumbar disc herniation",
+    "structureIds": [
+      "intervertebraldisc",
+      "lumbar",
+      "spinalnerve"
+    ],
+    "source": "https://www.orthoinfo.org/bodypart/back/herniated-disk-in-the-lower-back/"
+  },
+  {
+    "id": "rotator-cuff",
+    "zh": "肩袖撕裂",
+    "th": "เอ็นกล้ามเนื้อกลุ่มหมุนไหล่ฉีก",
+    "en": "Rotator cuff tear",
+    "structureIds": [
+      "supraspinatus",
+      "infraspinatus",
+      "teresminor",
+      "subscapularis",
+      "humerus"
+    ],
+    "source": "https://www.orthoinfo.org/bodypart/shoulder/rotator-cuff-tears/"
+  },
+  {
+    "id": "piriformis-syndrome",
+    "zh": "梨状肌综合征",
+    "th": "กลุ่มอาการกล้ามเนื้อพิริฟอร์มิส",
+    "en": "Piriformis syndrome",
+    "structureIds": [
+      "piriformis",
+      "sciatic",
+      "sacrum"
+    ],
+    "source": "https://www.ncbi.nlm.nih.gov/books/NBK519497/"
+  },
+  {
+    "id": "clavicle-fracture",
+    "zh": "锁骨骨折",
+    "th": "กระดูกไหปลาร้าหัก",
+    "en": "Clavicle fracture",
+    "structureIds": [
+      "clavicle",
+      "sternum",
+      "scapula"
+    ],
+    "source": "https://www.orthoinfo.org/bodypart/shoulder/clavicle-fracture-broken-collarbone/"
+  },
+  {
+    "id": "hamstring-strain",
+    "zh": "腘绳肌拉伤",
+    "th": "กล้ามเนื้อต้นขาด้านหลังบาดเจ็บ",
+    "en": "Hamstring strain",
+    "structureIds": [
+      "hamstrings",
+      "bicepsfem",
+      "semiten",
+      "semimem"
+    ],
+    "source": "https://www.orthoinfo.org/bodypart/hip-thigh/hamstring-muscle-injuries/"
+  },
+  {
+    "id": "cubital-tunnel",
+    "zh": "肘管综合征",
+    "th": "เส้นประสาทอัลนาร์ถูกกดที่ศอก",
+    "en": "Cubital tunnel syndrome",
+    "structureIds": [
+      "ulnar",
+      "humerus",
+      "ulna"
+    ],
+    "source": "https://www.orthoinfo.org/bodypart/elbow/ulnar-nerve-entrapment-at-the-elbow/"
+  },
+  {
+    "id": "retinal-detachment",
+    "zh": "视网膜脱离",
+    "th": "จอตาลอก",
+    "en": "Retinal detachment",
+    "structureIds": [
+      "retina",
+      "vitreous",
+      "choroid",
+      "eye"
+    ],
+    "source": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment/types-and-causes-retinal-detachment"
+  }
 ];
-export const clinicalCases = cases.map(([id,zh,py,th,en,structureIds,normal,pathology,landmark,citation,view,anchor]) =>
-  ({id,zh,py,th,en,structureIds,normal,pathology,landmark,source:sources[citation].url,view,anchor}));

@@ -71,7 +71,7 @@ function paragraphRows(entry,query) {
   const {item,kind}=entry;
   const source=typeof item.source==='string'?sources[item.source]?.url||item.source:item.source?.url;
   if(/pinyin|pronoun|แปล|พินอิน|ออกเสียง|ภาษาอังกฤษ|อ่านว่า|拼音|读音|怎么读|英文/iu.test(query)) return {rows:[['การออกเสียง',item.py],['ไทย',item.th],['English',item.en]],source};
-  if(kind==='clinical') return {rows:[['โครงสร้างปกติ',item.normal],['การเปลี่ยนแปลง',item.pathology],['ตำแหน่งอ้างอิง',item.landmark]],source};
+  if(kind==='clinical') return {rows:[['กรณีศึกษา','เปิด Clinical Atlas เพื่อเปรียบเทียบโครงสร้างปกติและพยาธิสภาพในแพ็กเกจ Premium']],source};
   if(kind==='point') return {rows:[['ตำแหน่งตามมาตรฐาน',item.location],['กายวิภาคบริเวณใกล้เคียง',item.related]],source};
   if(kind==='meridian') return {rows:[['แนวทางเดินตามทฤษฎีแพทย์จีน',item.route]],source};
   if(kind==='practice') return {rows:[['ความหมายในแพทย์แผนจีน',item.desc]],source};

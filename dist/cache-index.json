@@ -1,7 +1,19 @@
 {
-  "version": "bdb0cf1e0255cf9abcf155f0",
-  "bytes": 102374496,
+  "version": "71300c2944916e8a302c4f2c",
+  "bytes": 102549081,
   "files": [
+    {
+      "path": "A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "shell": true
+    },
+    {
+      "path": "academy/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "shell": true
+    },
     {
       "path": "academy/ACADEMY.md",
       "bytes": 3922,
@@ -30,6 +42,12 @@
       "path": "academy/plates.js",
       "bytes": 1655,
       "sha256": "9b5ee23aadc5cff34c08770d18f2c0b3b002722433e9b9b6a6e1bb408de6f8d6",
+      "shell": true
+    },
+    {
+      "path": "academy/plates/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "shell": true
     },
     {
@@ -99,9 +117,15 @@
       "shell": true
     },
     {
+      "path": "data/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "shell": true
+    },
+    {
       "path": "data/clinical.js",
-      "bytes": 11016,
-      "sha256": "0e3dd097d1c9b4b6a8768b8487e5d3179772864efa214bfa539ff6dfbc849e76",
+      "bytes": 3773,
+      "sha256": "274582d664bfd214eaee1223b95d9e31ab999fa927cf565f8c397c577e007fdb",
       "shell": true
     },
     {
@@ -144,6 +168,12 @@
       "path": "data/terms.js",
       "bytes": 45657,
       "sha256": "82160a3005e792d640d1f80876d704ffd65b522c5bb9666fb24ad86e9151ca3c",
+      "shell": true
+    },
+    {
+      "path": "engine/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "shell": true
     },
     {
@@ -237,6 +267,12 @@
       "shell": true
     },
     {
+      "path": "models/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "shell": true
+    },
+    {
       "path": "models/OPEN-ANATOMY-ATTRIBUTION.md",
       "bytes": 2611,
       "sha256": "b475f7b6fd323fde3975fab134e87f44aae82b883976e920e95d7d2ffe07773b",
@@ -246,6 +282,12 @@
       "path": "models/OPEN-ANATOMY-LICENSE.md",
       "bytes": 860,
       "sha256": "7bdd2b232ffb4715f884788b97fb136b87814ae5d3f8bd2152f324c27e24b69c",
+      "shell": true
+    },
+    {
+      "path": "models/ecorche/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "shell": true
     },
     {
@@ -381,6 +423,12 @@
       "shell": false
     },
     {
+      "path": "models/female/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "shell": true
+    },
+    {
       "path": "models/female/abdomen-high.glb",
       "bytes": 2801668,
       "sha256": "912bd9e6b14e12c8b59b00b693ff40e92c335210643e5ab810db5c084e6c9b08",
@@ -499,6 +547,12 @@
       "bytes": 589512,
       "sha256": "fe585ee63cca347c85299b8342977527372cf60d1fa1c72cad34d1391954f672",
       "shell": false
+    },
+    {
+      "path": "models/male/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "shell": true
     },
     {
       "path": "models/male/abdomen-high.glb",
@@ -628,14 +682,20 @@
     },
     {
       "path": "plans.html",
-      "bytes": 2126,
-      "sha256": "b1cd5a6fc4e84238c41049ff8d2a625681df24cbc35cd734b398d0cd263d8947",
+      "bytes": 427,
+      "sha256": "e84ea4bd26067c27dbfc52903f10f70808c259b2ecdb08155cbe84a1dc080369",
+      "shell": true
+    },
+    {
+      "path": "study/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "shell": true
     },
     {
       "path": "study/atlases.js",
-      "bytes": 9503,
-      "sha256": "04e1202bfba8dbbeb5576d80f711caa4ffef70066877deaca4077219ac1b6a7d",
+      "bytes": 9506,
+      "sha256": "7630b199a43a30633bb3ecfc029123cb47d9846a905b3bda90d00ab8b9b8e811",
       "shell": true
     },
     {
@@ -664,14 +724,26 @@
     },
     {
       "path": "study/tutor.js",
-      "bytes": 12662,
-      "sha256": "88ca82c8d221798a7c245a609e7a8ad4308010491d9a2437b11fa83cbb0e5a1e",
+      "bytes": 12704,
+      "sha256": "f05e09cb5884339eb4abe30bef4d122d32e6f9772097fbbac076c106e545c511",
+      "shell": true
+    },
+    {
+      "path": "ui/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "shell": true
     },
     {
       "path": "ui/app.js",
-      "bytes": 31125,
-      "sha256": "953e5100db5b12e43267026fe274416fe181808b391fb8f7ea549d01b3b22014",
+      "bytes": 32461,
+      "sha256": "7cf0c5aa6bf6c8afc6cd2fe7b100ac0bf203964172a09f7ac481cb80d5efd9bd",
+      "shell": true
+    },
+    {
+      "path": "ui/fonts/A",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "shell": true
     },
     {
@@ -717,21 +789,39 @@
       "shell": true
     },
     {
+      "path": "ui/member-portrait.webp",
+      "bytes": 15024,
+      "sha256": "b7739133758900c3ff9361a2a33a1317b3910eafe298cdae75306c946f3e359c",
+      "shell": true
+    },
+    {
       "path": "ui/membership.css",
-      "bytes": 3070,
-      "sha256": "a2ceab07eb7bd4574859f3e648d0b438b4375a3126de7001f7361e79247ff3fe",
+      "bytes": 7371,
+      "sha256": "cb3536f81636b016daaf68580dd7fab82f4aa04ef13544cbde37a8eb6a1d1509",
       "shell": true
     },
     {
       "path": "ui/membership.js",
-      "bytes": 10628,
-      "sha256": "ac73d556fdcacb2941ecf31182a9fd9bdc1b6e5eb4907272468ec75371476008",
+      "bytes": 25940,
+      "sha256": "3d0379c3d6ad8c0d51dde6c7495408ffc08f746f3c3426116e1ee20cb42849c2",
       "shell": true
     },
     {
       "path": "ui/studio.css",
-      "bytes": 6376,
-      "sha256": "9d4f4ce5e0dbb7d0f6184f39a5b8d32c387f6c5b53bdbabe95d8e3dc92a0c433",
+      "bytes": 6835,
+      "sha256": "74a5c8578c8b2ce8d4ac24419133ba4ef41254fc645979fd0d6ca0cc1a8a67e8",
+      "shell": true
+    },
+    {
+      "path": "vendor/FIREBASE-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "shell": true
+    },
+    {
+      "path": "vendor/firebase-auth.mjs",
+      "bytes": 135680,
+      "sha256": "c3b82324fb4ec99f2c128af69999dce9a4dcb4c3e07e6faab70b86e7c30ca60a",
       "shell": true
     }
   ]

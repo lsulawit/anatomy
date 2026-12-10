@@ -1,4 +1,4 @@
-import {acupoints,byId,clinicalCases,meridians,tcmPractices,sources} from '../data/curriculum.js';
+import {acupoints,byId,meridians,tcmPractices,sources} from '../data/curriculum.js';
 import {button,choices,el,entryTitle,frame,icon,matchesTerm,paragraph,relatedList,searchInput,selectField,sourceLink,status} from './common.js';
 
 const sourceOf=ref=>sources[ref]?.url || ref;
@@ -35,7 +35,7 @@ function recordBrowser(items,initialId,onPick,searchLabel,selectLabel,formatter=
   return {node:group,set(id){selected=id;draw();}};
 }
 
-export function mountClinical(host,api={}) {
+export function mountClinical(host,api={},clinicalCases=[]) {
   const panel=frame(host,'clinical','CLINICAL ANATOMY','กายวิภาคประยุกต์');
   let selected=clinicalCases[0],stateName='normal';
   const content=el('article','sp-record');
