@@ -60,7 +60,7 @@ function draw(){
  const image=profile?.photoURL&&/^https:\/\/[^/]*\.googleusercontent\.com\//.test(profile.photoURL)?'<img class="ac-avatar" alt="" referrerpolicy="no-referrer" src="'+escape(profile.photoURL)+'">':'';
  const account=logged?brand+'<section class="member-pass pass-'+state.tier+'">'+image+'<strong>'+escape(state.tier.toUpperCase())+'</strong><h2>'+escape(profile?.displayName||'บัญชีของฉัน')+'</h2><p>'+escape(state.email)+'</p><small>สมาชิกตั้งแต่ '+date(state.joined)+'</small><p>'+(trial?'ทดลองถึง '+date(state.trialUntil)+' · เหลือ '+Math.ceil((state.trialUntil-Date.now())/86400000)+' วัน':state.until?'สิทธิ์ถึง '+date(state.until):state.tier==='free'?'สมาชิกฟรีตลอด':'สิทธิ์สมาชิกปัจจุบัน')+'</p></section>'+
  '<p>'+benefitsFor(state.tier).map(escape).join(' · ')+'</p><details class="comparison"><summary>ผลการเรียนและประวัติบัญชี</summary><p>เรียนจบ '+(state.completed||[]).length+' บท</p>'+(state.favorites?.length?'<details><summary>ศัพท์ที่ซิงก์ ('+state.favorites.length+')</summary>'+state.favorites.map(id=>'<button data-act="term" data-id="'+escape(id)+'">'+escape(id)+'</button>').join(' ')+'</details>':'')+state.lessons.filter(l=>(state.completed||[]).includes(l.id)).map(l=>'<p>✓ '+escape(l.title)+'</p>').join('')+(state.review?'<h3>ผลการฝึกแต่ละบท</h3>'+(state.review.map(r=>'<p>'+escape(state.lessons.find(l=>l.id===r.lesson)?.title)+' · ถูก '+r.correct+' จาก '+r.attempts+' ครั้ง '+(!r.last_correct?'<button data-act="lesson" data-id="'+escape(r.lesson)+'">ทบทวนอีกครั้ง</button>':'')+'</p>').join('')||'<p>เริ่มทำบทฝึกเพื่อดูผลที่นี่</p>'):'')+'<p>สมัครสมาชิก '+date(state.joined)+'</p>'+(state.events||[]).map(ev=>'<p>'+date(ev.at*1000)+' · ปรับสิทธิ์สมาชิก</p>').join('')+(state.checkoutOrders?.length?'<h3>รายการซื้อแพ็กเกจ</h3>'+state.checkoutOrders.map(o=>'<p>'+date(o.created*1000)+' · '+escape(o.choice)+' · '+escape(o.state)+'</p>').join(''):'')+(state.invoices?.length?'<h3>ใบแจ้งหนี้ Stripe</h3>'+state.invoices.map(i=>'<p>'+date(i.created*1000)+' · '+escape(i.number)+' · '+escape(i.status)+'</p>').join(''):'')+'<h3>คำสั่งซื้อที่ยืนยันโดยร้าน</h3>'+((state.orders||[]).map(o=>'<p>'+date(o.created*1000)+' · '+escape(o.days)+' วัน · '+escape(o.price)+' บาท · '+escape(o.state)+'</p>').join('')||'<p>ยังไม่มีรายการ</p>')+'</details><div class="ac-row">'+(accountOnly?'<button data-act="upgrade">ดูแพ็กเกจ</button>':'')+(state.manage?'<button data-act="portal">จัดการการชำระเงิน</button>':'')+'<a href="https://myaccount.google.com/" target="_blank" rel="noopener">จัดการบัญชี Google</a><button data-act="logout">ออกจากระบบ</button>'+(state.admin?'<button data-act="admin">จัดการสมาชิก</button>':'')+'</div>':
- brand+'<div class="signin-intro"><h2>'+(mode==='login'?'Welcome back':'สร้างบัญชีของคุณ')+'</h2><p>เลือกชิ้นส่วนบนโมเดล แล้วเรียนชื่อและศัพท์แพทย์ไปด้วยกัน</p></div><div class="ac-row ac-segment"><button aria-pressed="'+(mode==='login')+'" data-act="login">เข้าสู่ระบบ</button><button aria-pressed="'+(mode==='register')+'" data-act="register">สมัครสมาชิก</button></div><p class="trial-label">'+trialCopy+'</p><button class="ac-primary" data-act="google" '+(tools?'':'disabled')+'><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" alt=""> ดำเนินการต่อด้วย Google</button><small>Google จะให้คุณเลือกบัญชีและยืนยันตัวตน</small>'+(setupError?'<small>'+escape(setupError)+'</small>':'');
+ brand+'<div class="signin-intro"><h2>'+(mode==='login'?'ยินดีต้อนรับกลับ':'สร้างบัญชีของคุณ')+'</h2><p>เรียนชื่ออวัยวะและศัพท์แพทย์จากโมเดล 3D</p></div><div class="ac-row ac-segment"><button aria-pressed="'+(mode==='login')+'" data-act="login">เข้าสู่ระบบ</button><button aria-pressed="'+(mode==='register')+'" data-act="register">สมัครสมาชิก</button></div><p class="trial-label">'+trialCopy+'</p><button class="ac-primary" data-act="google" '+(tools?'':'disabled')+'><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" alt=""> ดำเนินการต่อด้วย Google</button><small>Google จะให้คุณเลือกบัญชีและยืนยันตัวตน</small>'+(setupError?'<small>'+escape(setupError)+'</small><button data-act="retry">เชื่อมต่ออีกครั้ง</button>':'');
  dialog.classList.toggle('account-only',accountOnly);dialog.classList.toggle('signed-out',!logged);
  if(accountOnly){
   dialog.innerHTML=close+account+'<p role="status"></p>';
@@ -74,10 +74,11 @@ function draw(){
 }
 let initializing;
 function ensureAuth(){
- if(auth)return Promise.resolve();
+ if(auth && tools)return Promise.resolve();
  if(!initializing)initializing=(async()=>{
   const config=await api('google/config');
-  if(config&&!auth){try{const base='https://www.gstatic.com/firebasejs/11.10.0/';const [app,sdk]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]);auth=sdk.getAuth(app.getApps()[0]||app.initializeApp(config));await auth.authStateReady();tools=sdk}catch{setupError='เชื่อมต่อ Google ไม่สำเร็จ กรุณาโหลดใหม่'}}
+  setupError='';
+  if(config){try{const base='https://www.gstatic.com/firebasejs/11.10.0/';const [app,sdk]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]);const readyAuth=sdk.getAuth(app.getApps()[0]||app.initializeApp(config));await readyAuth.authStateReady();auth=readyAuth;tools=sdk}catch{setupError='เชื่อมต่อ Google ไม่สำเร็จ กรุณาโหลดใหม่'}}
   if(!config)setupError='ร้านกำลังเปิดใช้ Google Login';
   if(auth)tools.onAuthStateChanged(auth,user=>{
     const button=document.querySelector('[data-account-entry]');
@@ -96,11 +97,17 @@ export async function structureDetail(id){
 }
 export async function open(only=false){
  accountOnly=only;dialog.scrollTop=0;
- if(!dialog.open)dialog.showModal();const seq=++generation;state={tier:'free',options:{},lessons:[]};draw();
+ if(!dialog.open)dialog.showModal();const seq=++generation;dialog.classList.toggle('account-only',only);dialog.setAttribute('aria-busy','true');
+ dialog.innerHTML=close+'<div class="ac-loading" role="status">กำลังโหลดข้อมูลสมาชิก…</div>';
  try{
   await ensureAuth();
   const next=await api('plans');if(seq!==generation)return;state=next;dialog.removeAttribute('aria-busy');draw();
- }catch{if(seq===generation)dialog.querySelector('[role=status]').innerHTML='โหลดบัญชีไม่สำเร็จ <button data-act="retry">ลองอีกครั้ง</button>'}
+ }catch{
+  if(seq!==generation)return;
+  dialog.removeAttribute('aria-busy');
+  const message=auth?.currentUser?'เข้าสู่ระบบ Google แล้ว แต่ยังอ่านข้อมูลสมาชิกจากเซิร์ฟเวอร์ไม่ได้':'เชื่อมต่อระบบสมาชิกไม่ได้';
+  dialog.innerHTML=close+'<h2>โหลดบัญชีไม่สำเร็จ</h2><p role="status">'+message+'</p><button data-act="retry">ลองอีกครั้ง</button>';
+ }
 }
 function loginError(error){
  const messages={

@@ -1,6 +1,6 @@
 {
-  "version": "76e78d7b53b2bca732e18d3e",
-  "bytes": 102397869,
+  "version": "7b6977044f97343c41531c4d",
+  "bytes": 102399925,
   "files": [
     {
       "path": "A",
@@ -796,20 +796,20 @@
     },
     {
       "path": "ui/membership.css",
-      "bytes": 6430,
-      "sha256": "4c1fd82ab206d0185b9b9c4ebaebaed35a2d8499b802978c5bd1733fdc48b465",
+      "bytes": 7371,
+      "sha256": "cb3536f81636b016daaf68580dd7fab82f4aa04ef13544cbde37a8eb6a1d1509",
       "shell": true
     },
     {
       "path": "ui/membership.js",
-      "bytes": 23166,
-      "sha256": "0390747d984b258ce8e55e3f254ce2973adc3bd25d86c30e4121a2d2b18e48d0",
+      "bytes": 23822,
+      "sha256": "ce27b550c39b7a9b90110b70cd9c38a68da5f15ad57b0ffbcfa4fdf73aad6ded",
       "shell": true
     },
     {
       "path": "ui/studio.css",
-      "bytes": 6376,
-      "sha256": "9d4f4ce5e0dbb7d0f6184f39a5b8d32c387f6c5b53bdbabe95d8e3dc92a0c433",
+      "bytes": 6835,
+      "sha256": "74a5c8578c8b2ce8d4ac24419133ba4ef41254fc645979fd0d6ca0cc1a8a67e8",
       "shell": true
     }
   ]
