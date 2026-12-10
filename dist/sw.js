@@ -1,5 +1,5 @@
 // Generated release identifier. Edit scripts/sw-template.js and rebuild with npm run prepare:offline.
-const RELEASE = '8236b941f95fcf710180cb7c';
+const RELEASE = '71300c2944916e8a302c4f2c';
 const inWorker = typeof ServiceWorkerGlobalScope !== 'undefined' && globalThis instanceof ServiceWorkerGlobalScope;
 
 // Also imported by the settings panel. Every URL stays within the Pages project subdirectory.
@@ -138,6 +138,7 @@ if (inWorker) {
   self.addEventListener('fetch', event => {
     const req = event.request;
     if (req.method !== 'GET' || !req.url.startsWith(base) || req.headers.has('Range')) return;
+    if (req.url.startsWith(absolute('api/'))) return;
     event.respondWith((async () => {
       const cache = await caches.open(cacheName), url = new URL(req.url);
       url.search = ''; url.hash = '';

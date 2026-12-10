@@ -138,6 +138,7 @@ if (inWorker) {
   self.addEventListener('fetch', event => {
     const req = event.request;
     if (req.method !== 'GET' || !req.url.startsWith(base) || req.headers.has('Range')) return;
+    if (req.url.startsWith(absolute('api/'))) return;
     event.respondWith((async () => {
       const cache = await caches.open(cacheName), url = new URL(req.url);
       url.search = ''; url.hash = '';
