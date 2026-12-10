@@ -54,7 +54,7 @@ let accountOnly=false;
 function draw(){
  const logged=!!state.email,trial=state.tier==='pro'&&!state.paid&&!state.granted&&state.trialUntil>Date.now();
  const date=ms=>new Date(ms).toLocaleDateString('th-TH',{dateStyle:'medium'});
- const trialCopy=state.trialDays===0?'เริ่มต้นด้วยบัญชี Free':('ทดลอง PRO ฟรี '+(state.trialDays??3)+' วัน · ไม่ต้องใช้บัตรเครดิต');
+ const trialCopy=state.policyPending?'สมัครด้วยบัญชี Google ของคุณ':state.trialDays===0?'เริ่มต้นด้วยบัญชี Free':('ทดลอง PRO ฟรี '+(state.trialDays??3)+' วัน · ไม่ต้องใช้บัตรเครดิต');
  const brand='<div class="ac-brand"><img src="/ui/logo.svg" width="36" height="36" alt=""> Lucky Anatomy 3D</div>';
  const profile=auth?.currentUser;
  const image=profile?.photoURL&&/^https:\/\/[^/]*\.googleusercontent\.com\//.test(profile.photoURL)?'<img class="ac-avatar" alt="" referrerpolicy="no-referrer" src="'+escape(profile.photoURL)+'">':'';
@@ -72,13 +72,18 @@ function draw(){
  comparison()+'<button class="account-switch" data-act="account">'+(logged?'ดูบัญชีของฉัน':'เข้าสู่ระบบหรือสมัครสมาชิก')+'</button>'+
  '<p><small>ครบกำหนดทดลองกลับเป็น Free อัตโนมัติ หากซื้อก่อนครบกำหนด แพ็กเกจที่ซื้อเริ่มทันที</small></p><h3>บทฝึกสมาชิก</h3><div class="ac-lessons">'+state.lessons.map(l=>'<button data-act="lesson" data-id="'+l.id+'">'+escape(l.title)+' <small>'+((state.tier==='premium'||state.tier===l.tier)?'เปิดเรียน':'🔒 '+l.tier.toUpperCase())+'</small></button>').join('')+'</div><p role="status"></p>';
 }
+function within(promise,ms,message){
+ let timer;
+ const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms)});
+ return Promise.race([promise,timeout]).finally(()=>clearTimeout(timer));
+}
 let initializing;
 function ensureAuth(){
  if(auth && tools)return Promise.resolve();
  if(!initializing)initializing=(async()=>{
-  const config=await api('google/config');
+  const config=await within(api('google/config'),8000,'โหลดการตั้งค่า Google นานเกินไป');
   setupError='';
-  if(config){try{const base='https://www.gstatic.com/firebasejs/11.10.0/';const [app,sdk]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]);const readyAuth=sdk.getAuth(app.getApps()[0]||app.initializeApp(config));await readyAuth.authStateReady();auth=readyAuth;tools=sdk}catch{setupError='เชื่อมต่อ Google ไม่สำเร็จ กรุณาโหลดใหม่'}}
+  if(config){try{const base='https://www.gstatic.com/firebasejs/11.10.0/';const [app,sdk]=await within(Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]),8000,'โหลด Google SDK นานเกินไป');const readyAuth=sdk.getAuth(app.getApps()[0]||app.initializeApp(config));await within(readyAuth.authStateReady(),8000,'ตรวจบัญชี Google นานเกินไป');auth=readyAuth;tools=sdk}catch{setupError='เชื่อมต่อ Google ไม่สำเร็จ แตะเชื่อมต่ออีกครั้ง'}}
   if(!config)setupError='ร้านกำลังเปิดใช้ Google Login';
   if(auth)tools.onAuthStateChanged(auth,user=>{
     const button=document.querySelector('[data-account-entry]');
@@ -100,8 +105,20 @@ export async function open(only=false){
  if(!dialog.open)dialog.showModal();const seq=++generation;dialog.classList.toggle('account-only',only);dialog.setAttribute('aria-busy','true');
  dialog.innerHTML=close+'<div class="ac-loading" role="status">กำลังโหลดข้อมูลสมาชิก…</div>';
  try{
-  await ensureAuth();
-  const next=await api('plans');if(seq!==generation)return;state=next;dialog.removeAttribute('aria-busy');draw();
+  await within(ensureAuth(),10000,'เชื่อมต่อ Google นานเกินไป');
+  if(seq!==generation)return;
+  if(only&&!auth?.currentUser){
+   state={tier:'free',options:{},lessons:[],policyPending:true};
+   dialog.removeAttribute('aria-busy');draw();
+   if(tools)within(api('plans'),10000,'โหลดสิทธิ์นานเกินไป').then(plans=>{
+    if(seq!==generation||auth.currentUser||!dialog.open)return;
+    state=plans;
+    const label=dialog.querySelector('.trial-label');
+    if(label)label.textContent=plans.trialDays===0?'เริ่มต้นด้วยบัญชี Free':'ทดลอง PRO ฟรี '+(plans.trialDays??3)+' วัน · ไม่ต้องใช้บัตรเครดิต';
+   }).catch(()=>{});
+   return;
+  }
+  const next=await within(api('plans'),12000,'โหลดข้อมูลสมาชิกนานเกินไป');if(seq!==generation)return;state=next;dialog.removeAttribute('aria-busy');draw();
  }catch{
   if(seq!==generation)return;
   dialog.removeAttribute('aria-busy');
