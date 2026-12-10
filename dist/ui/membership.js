@@ -102,6 +102,16 @@ export async function open(only=false){
   const next=await api('plans');if(seq!==generation)return;state=next;dialog.removeAttribute('aria-busy');draw();
  }catch{if(seq===generation)dialog.querySelector('[role=status]').innerHTML='โหลดบัญชีไม่สำเร็จ <button data-act="retry">ลองอีกครั้ง</button>'}
 }
+function loginError(error){
+ const messages={
+  'auth/unauthorized-domain':'เพิ่ม '+location.hostname+' ใน Firebase Authentication → Settings → Authorized domains แล้วลองอีกครั้ง',
+  'auth/popup-blocked':'Safari หรือเบราว์เซอร์บล็อกหน้าต่าง Google โปรดอนุญาตป๊อปอัปสำหรับเว็บไซต์นี้แล้วลองอีกครั้ง',
+  'auth/popup-closed-by-user':'หน้าต่าง Google ปิดก่อนยืนยันบัญชี แตะปุ่ม Google เพื่อเลือกบัญชีอีกครั้ง',
+  'auth/network-request-failed':'เชื่อมต่อ Google ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',
+  'auth/operation-not-allowed':'ผู้ดูแลต้องเปิด Google ใน Firebase Authentication → Sign-in method'
+ };
+ return messages[error.code] || 'เข้าสู่ระบบ Google ไม่สำเร็จ ('+error.code+')';
+}
 dialog.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const act=b.dataset.act,id=b.dataset.id;
  if(act==='close'){dialog.close();return}if(busy)return;busy=true;b.disabled=true;
@@ -120,7 +130,7 @@ dialog.addEventListener('click',async e=>{
   const d=await api('plan-lesson',{id});dialog.innerHTML=close+'<button data-act="back">← แพ็กเกจ</button><h2>'+escape(d.th)+'</h2><ol>'+d.steps.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ol><h3>'+escape(d.question)+'</h3>'+d.ids.map(a=>'<button data-act="answer" data-id="'+id+'" data-answer="'+a+'">'+escape(a)+'</button>').join(' ')+'<p role="status"></p>';
  }else if(act==='answer'){const d=await api('plan-lesson',{id,answer:b.dataset.answer});dialog.querySelector('[role=status]').textContent=d.correct?'ถูกต้อง':'ลองอีกครั้ง'}
  else if(act==='back')draw();
- }catch(x){const el=dialog.querySelector('[role=status]');if(el)el.textContent=x.code?.startsWith('auth/')?(x.code==='auth/popup-closed-by-user'?'ปิดหน้าต่าง Google แล้ว':'เปิดบัญชี Google ไม่สำเร็จ กรุณาลองอีกครั้ง'):x.message}finally{busy=false;b.disabled=false}
+ }catch(x){const el=dialog.querySelector('[role=status]');if(el)el.textContent=x.code?.startsWith('auth/')?loginError(x):x.message}finally{busy=false;b.disabled=false}
 });
 document.querySelectorAll('a.member-link,[data-membership]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
 if(document.body.dataset.account==='open')open();
