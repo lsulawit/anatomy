@@ -1,6 +1,6 @@
 {
-  "version": "0cfe4d8233b099b8deeaf0f2",
-  "bytes": 102401366,
+  "version": "8236b941f95fcf710180cb7c",
+  "bytes": 102548361,
   "files": [
     {
       "path": "A",
@@ -802,14 +802,26 @@
     },
     {
       "path": "ui/membership.js",
-      "bytes": 25263,
-      "sha256": "d55ce4e63d53e97606a7d267e5a1114ab02304945e39037184c0ff88f191826e",
+      "bytes": 25362,
+      "sha256": "55f925653cbf60470060c61c407311ffa7674d35d7f922ef7601dffa1bcf9c12",
       "shell": true
     },
     {
       "path": "ui/studio.css",
       "bytes": 6835,
       "sha256": "74a5c8578c8b2ce8d4ac24419133ba4ef41254fc645979fd0d6ca0cc1a8a67e8",
+      "shell": true
+    },
+    {
+      "path": "vendor/FIREBASE-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "shell": true
+    },
+    {
+      "path": "vendor/firebase-auth.mjs",
+      "bytes": 135538,
+      "sha256": "2ad45774e64b4337be7139faa4060bceb57477461ea615a37edfa982213a2ef1",
       "shell": true
     }
   ]

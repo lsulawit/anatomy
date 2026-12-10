@@ -83,7 +83,19 @@ function ensureAuth(){
  if(!initializing)initializing=(async()=>{
   const config=await within(api('google/config'),8000,'โหลดการตั้งค่า Google นานเกินไป');
   setupError='';
-  if(config){try{const base='https://www.gstatic.com/firebasejs/11.10.0/';const [app,sdk]=await within(Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]),8000,'โหลด Google SDK นานเกินไป');const readyAuth=sdk.getAuth(app.getApps()[0]||app.initializeApp(config));await within(readyAuth.authStateReady(),8000,'ตรวจบัญชี Google นานเกินไป');auth=readyAuth;tools=sdk}catch{setupError='เชื่อมต่อ Google ไม่สำเร็จ แตะเชื่อมต่ออีกครั้ง'}}
+  if(config){
+   let stage='โหลดระบบเข้าสู่ระบบจากเว็บไซต์ไม่ได้';
+   try{
+    const sdk=await within(import('../vendor/firebase-auth.mjs'),8000,stage);
+    stage='เริ่มระบบบัญชี Google บนอุปกรณ์นี้ไม่ได้';
+    const readyAuth=sdk.getConfiguredAuth(config);
+    stage='ตรวจสถานะบัญชีบนอุปกรณ์นานเกินไป';
+    await within(readyAuth.authStateReady(),8000,stage);
+    auth=readyAuth;tools=sdk;
+   }catch(error){
+    setupError=stage+(typeof error.code==='string'?' ('+error.code+')':'');
+   }
+  }
   if(!config)setupError='ร้านกำลังเปิดใช้ Google Login';
   if(auth)tools.onAuthStateChanged(auth,user=>{
     const button=document.querySelector('[data-account-entry]');
@@ -144,7 +156,7 @@ dialog.addEventListener('click',async e=>{
  else if(['month','year'].includes(act)){period=act;draw();dialog.querySelector('[data-act='+act+']').focus()}
  else if(act==='account'||(act==='buy'&&!state.email)){mode=act==='buy'?'register':'login';await open(true)}
  else if(act==='retry')await open(accountOnly);
- else if(act==='google'){dialog.querySelector('[role=status]').textContent='กำลังเข้าสู่ระบบ…';await tools.signInWithPopup(auth,new tools.GoogleAuthProvider());await open(accountOnly)}
+ else if(act==='google'){dialog.querySelector('[role=status]').textContent='กำลังเข้าสู่ระบบ…';await tools.openGooglePopup(auth,new tools.GoogleAuthProvider());await open(accountOnly)}
  else if(act==='logout'){await tools.signOut(auth);await open(accountOnly)}
  else if(act==='term'){dialog.close();window.dispatchEvent(new CustomEvent('atlas-open-saved',{detail:id}));}
  else if(act==='upgrade')await open(false);
